@@ -80,8 +80,6 @@ local function GenerateRails(surface, chunkArea, railX, rails)
         end
         SetTiles(surface, tiles, true)
 
-        RemoveEntities( surface, rails );
-        
         for y = rect.left_top.y, rect.right_bottom.y-1 do
             if math.fmod(y,2)==0 then
                 local pt = { x=railX+2, y=y };                 
@@ -122,8 +120,6 @@ local function GenerateWaterRails(surface, chunkArea, railX, rails)
         end
         SetTiles(surface, tiles, true)
 
-        RemoveEntities(surface, rails);
-        
         for y = rect.left_top.y, rect.right_bottom.y-1 do
             if math.fmod(y,2)==0 then
                 local pt = { x=railX+2, y=y };                 
@@ -316,11 +312,22 @@ function M.GenerateRailsAndWalls(surface, chunkArea, spawnPos)
     wallRect2 = ChunkIntersection(chunkArea, wallRect2)
 
 
+        
     local railsRect = MakeRect( scenario.config.riverworld.rail, 32, -20000, 40000)
     railsRect = ChunkIntersection( chunkArea, railsRect)
 
     local railsRect2 = MakeRect( scenario.config.riverworld.rail2, 32, -20000, 40000)
     railsRect2 = ChunkIntersection( chunkArea, railsRect2)
+
+    -- clear chunks near the rails of any biters
+    local clearRailsRect = MakeRect( scenario.config.riverworld.rail-64, 32+2*64, -20000, 40000)
+    clearRailsRect = ChunkIntersection( chunkArea, clearRailsRect)
+    RemoveEntities( surface, clearRailsRect );
+
+    local clearRailsRect = MakeRect( scenario.config.riverworld.rail2-64, 32+2*64, -20000, 40000)
+    clearRailsRect = ChunkIntersection( chunkArea, clearRailsRect)
+    RemoveEntities( surface, clearRailsRect );
+
 
     if dy < spacing and scenario.config.riverworld.moatRect ~= nil and scenario.config.riverworld.moatWidth>0 then
         local w = scenario.config.riverworld.moatWidth
