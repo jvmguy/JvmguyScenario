@@ -186,7 +186,7 @@ function MarkUnused(args)
     local uniqueSpawn = args.spawn
     uniqueSpawn.used = false;
     uniqueSpawn.createdFor = nil;
-    logInfo( playerName, playerName .. "spawn " .. uniqueSpawn.seq .. " marked as unused." )
+    logInfo( playerName, playerName .. " spawn " .. uniqueSpawn.seq .. " marked as unused." )
 end
 
 -- Call this if a player leaves the game
