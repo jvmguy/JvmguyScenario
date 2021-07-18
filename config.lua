@@ -155,7 +155,7 @@ scenario.config.startKitMedium = {
         },
         {name = "belt-immunity-equipment", count = 1},
         {name = "night-vision-equipment", count = 1},
-        {name = "construction-robot", count = 20},
+        {name = "construction-robot", count = 30},
         {name = "roboport", count = 2},
         {name = "logistic-chest-storage", count = 2},
 --        {name = "uranium-fuel-cell", count=50 },
@@ -328,36 +328,41 @@ scenario.config.noResources = {
 
 scenario.config.vanillaResources = {
 --        { shape="rect", name="steel-chest", x=42,   y=-24, height=2, width=2, contents = { {name = "landfill", count=4800 } },  },
-        { shape="rect", name="steel-chest", x=42,   y=-18, height=2, width=2, contents = { {name = "iron-plate", count=4800 } },  },
-        { shape="rect", name="steel-chest", x=42,   y=-12, height=2, width=2, contents = { {name = "copper-plate", count=4800 } },  },
+        { shape="rect", name="steel-chest", x=42,   y=-18, height=2, width=2, contents = { {name = "iron-plate", count=1000 } },  },
+        { shape="rect", name="steel-chest", x=42,   y=-12, height=2, width=2, contents = { {name = "copper-plate", count=1000 } },  },
         { shape="rect", name="steel-chest", x=42,   y=-8,  height=1, width=1, contents = { 
-            {name = "coal", count=1000 },
-            {name = "stone", count=1000 },
-            {name = "steel-plate", count=400 },
+            {name = "coal", count=100 },
+            {name = "stone", count=100 },
+            {name = "steel-plate", count=100 },
 --            {name = "uranium-235", count=100 },
 --            {name = "uranium-238", count=500 },
          }  },
         { shape="rect", name="steel-chest", x=42,   y=0,  height=1, width=1, contents = { 
             -- we can simulate no-hand-crafting by making hand crafting really slow, and providing an asm2.
             {name = "offshore-pump", count = 1},
-            {name = "boiler", count = 10},
-            {name = "steam-engine", count = 20},
-            {name = "pipe", count=12},
+            {name = "boiler", count = 1},
+            {name = "steam-engine", count = 1},
+            {name = "pipe", count=2},
             {name = "pipe-to-ground", count=2},
             {name = "small-electric-pole", count = 20},
-            {name = "inserter", count=20},
-            {name = "assembling-machine-1", count=10},
+            {name = "gun-turret", count=20 },
+            {name = "piercing-rounds-magazine", count=200 },
+--            {name = "inserter", count=20},
+--            {name = "assembling-machine-1", count=10},
         },  },
     
-        { shape="rect", type="coal",         x=32,  y=-41, height=14, width=36,  amount=10000,  },
-        { shape="rect", type="stone",        x=32,  y=-24, height=14, width=36,  amount=10000,  },
+        { shape="rect", type="coal",         x=32,  y=-41, height=14, width=30,  amount=3000,  },
+        { shape="rect", type="stone",        x=32,  y=-24, height=14, width=30,  amount=1000,  },
         -- { shape="rect", type="uranium-ore",  x=27, y=-24, height=14, width=12,  amount=1800,  },
-        { shape="rect", type="copper-ore",   x=32,  y=-7,  height=21, width=36,  amount=10000,  },
-        { shape="rect", type="iron-ore",     x=32,  y =18, height=21, width=36, amount=10000,  },
+        { shape="rect", type="copper-ore",   x=32,  y=-7,  height=21, width=30,  amount=2000,  },
+        { shape="rect", type="iron-ore",     x=32,  y =18, height=21, width=30, amount=2000,  },
         
-        { shape="rect", type="crude-oil", x=72, y=-6, height=1, amount=10000000,  },
-        { shape="rect", type="crude-oil", x=72, y= 0, height=1, amount=10000000,  },
-        { shape="rect", type="crude-oil", x=72, y= 6, height=1, amount=10000000,  },
+        { shape="rect", type="crude-oil", x=72, y=-6, height=1, amount=200000,  },
+        { shape="rect", type="crude-oil", x=72, y= 0, height=1, amount=200000,  },
+        { shape="rect", type="crude-oil", x=72, y= 6, height=1, amount=200000,  },
+}
+
+scenario.config.voidResources = {
 }
 
 scenario.config.angelsResources = {
@@ -664,6 +669,7 @@ scenario.config.recipesDisabled = {
 
 -- XXX detect angels ores and auto-configure
 scenario.config.spawnResources = scenario.config.vanillaResources;
+-- scenario.config.spawnResources = scenario.config.voidResources;
 -- scenario.config.spawnResources = scenario.config.angelsResources;
 -- scenario.config.spawnResources = scenario.config.krastorioResources;
 -- scenario.config.spawnResources = scenario.config.omniResources;
@@ -800,10 +806,10 @@ scenario.config.safe_area =
 
         -- Danger area has slightly reduce aliens
         -- This is the radius in tiles of danger area.
-        danger_radius = CHUNK_SIZE*32,
+        danger_radius = CHUNK_SIZE*48,
 
         -- 1 : X (spawners alive : spawners destroyed) in this area
-        danger_reduction_fraction = 0.4,
+        danger_reduction_fraction = 0.2,
     }
 
 
@@ -873,7 +879,7 @@ scenario.config.bunkerSpawns = {
 
     -- freeze time of day
     -- you might get night vision at the start, but you have to decide whether it's worth using it.
-    freezeTime = 0.35,   -- see https://wiki.factorio.com/Game-day
+    -- freezeTime = 0.35,   -- see https://wiki.factorio.com/Game-day
     -- 0 is day. 0.5 is night. 0.35 is twilight.
     researched = {
     -- 'coal-liquefaction',
@@ -902,12 +908,12 @@ scenario.config.riverworld = {
     barrier = 256,  -- width of impenetrable barrier
     rail = 3*640,   -- generate a north-south railway starting here
     rail2 = -3*640-32, -- generate a north-south railway starting here
-    freespace = 3*640 + 32, -- no voids after this 
+    freespace = 3*640 + 96, -- no voids after this 
     
-    land = 76,
+    land = 77,
     trees = 3,  -- included in the land
     moat = 8,   -- additional to land
-    size = 84,  -- should be land + moat
+    size = 85,  -- should be land + moat
 
     -- this is a vertical moat, not the usual one around the spawn.
     moatWidth = 0,   -- additional to land
@@ -917,50 +923,13 @@ scenario.config.riverworld = {
     resources = scenario.config.spawnResources,
     -- freeze time of day
     -- you might get night vision at the start, but you have to decide whether it's worth using it.
-    -- freezeTime = 0.5,   -- see https://wiki.factorio.com/Game-day
+    -- freezeTime = 0.35,   -- see https://wiki.factorio.com/Game-day
     -- 0 is day. 0.5 is night. 0.35 is twilight.
     recipesEnabled = scenario.config.recipesEnabled,
     recipesDisabled = scenario.config.recipesDisabled,
     safe_area = scenario.config.safe_area, 
 }
 
-
-----------------------------------------------
--- This is the specific config for this map
-----------------------------------------------
-
-scenario.config.spawnResources = {
---        { shape="rect", name="steel-chest", x=42,   y=-24, height=2, width=2, contents = { {name = "landfill", count=4800 } },  },
-        { shape="rect", name="steel-chest", x=2,   y=-18, height=2, width=2, contents = { {name = "iron-plate", count=4800 } },  },
-        { shape="rect", name="steel-chest", x=2,   y=-12, height=2, width=2, contents = { {name = "copper-plate", count=4800 } },  },
-        { shape="rect", name="steel-chest", x=2,   y=-8,  height=1, width=1, contents = { 
-            {name = "coal", count=1000 },
-            {name = "stone", count=1000 },
-            {name = "steel-plate", count=400 },
---            {name = "uranium-235", count=100 },
---            {name = "uranium-238", count=500 },
-         }  },
-        { shape="rect", name="steel-chest", x=2,   y=0,  height=1, width=1, contents = { 
-            -- we can simulate no-hand-crafting by making hand crafting really slow, and providing an asm2.
-            {name = "offshore-pump", count = 1},
-            {name = "boiler", count = 10},
-            {name = "steam-engine", count = 20},
-            {name = "pipe", count=12},
-            {name = "pipe-to-ground", count=2},
-            {name = "small-electric-pole", count = 20},
-            {name = "inserter", count=20},
-            {name = "assembling-machine-1", count=10},
-        },  },
-    
-        { shape="rect", type="coal",         x=2,  y=-41, height=14, width=36,  amount=1000,  },
-        { shape="rect", type="stone",        x=2,  y=-24, height=14, width=36,  amount=1000,  },
-        { shape="rect", type="copper-ore",   x=2,  y=-7,  height=21, width=36,  amount=1000,  },
-        { shape="rect", type="iron-ore",     x=2,  y =18, height=21, width=36, amount=1000,  },
-        
-        { shape="rect", type="crude-oil", x=42, y=-6, height=1, amount=10000000,  },
-        { shape="rect", type="crude-oil", x=42, y= 0, height=1, amount=10000000,  },
-        { shape="rect", type="crude-oil", x=42, y= 6, height=1, amount=10000000,  },
-}
 
 scenario.config.fermatSpiralSpawns = {
     -- this mostly inherits the separateSpawns config, but has a few minor differences
@@ -984,7 +953,7 @@ scenario.config.fermatSpiralSpawns = {
 
     -- freeze time of day
     -- you might get night vision at the start, but you have to decide whether it's worth using it.
-    -- freezeTime = 0.35,   -- see https://wiki.factorio.com/Game-day
+    -- freezeTime = 0.5,   -- see https://wiki.factorio.com/Game-day
     -- 0 is day. 0.5 is night. 0.35 is twilight.
     researched = {
     -- 'coal-liquefaction',
