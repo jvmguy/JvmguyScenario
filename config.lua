@@ -366,28 +366,28 @@ scenario.config.voidResources = {
 }
 
 scenario.config.angelsResources = {
-        { shape="rect", name="infinity-chest", x=44,   y=-52,  height=1, width=1,
-            props = { minable=false, operable=false, destructible=false, force="neutral", 
-                infinity_container_filters = { 
-                    {index = 1, name = "fast-miniloader", count = 50},
-                    {index = 2, name = "fast-filter-miniloader", count = 50},
-                    {index = 3, name = "fast-transport-belt", count = 50},
-                    {index = 4, name = "fast-underground-belt", count = 50},
-                    {index = 5, name = "fast-splitter", count = 50},
-                    {index = 6, name = "fast-inserter", count=50},
-                    {index = 7, name = "medium-electric-pole", count=50},
-                    {index = 8, name = "big-electric-pole", count=50},
-                    {index = 9, name = "pipe", count=50},
-                    {index = 10, name = "pipe-to-ground", count=50},
-                    {index = 11, name = "assembling-machine-2", count=50},
-                    {index = 12, name = "electric-mining-drill", count=50},
-                    {index = 13, name = "steel-furnace", count=50},
-                    {index = 14, name = "construction-robot", count=50},
-                    {index = 15, name = "roboport", count = 10},
-                    {index = 16, name = "logistic-chest-storage", count = 50},
-                    {index = 17, name = "filter-inserter", count=50 },
-                    {index = 18, name = "ore-crusher", count=50 },
-        }, },  },
+--        { shape="rect", name="infinity-chest", x=44,   y=-52,  height=1, width=1,
+--            props = { minable=false, operable=false, destructible=false, force="neutral", 
+--                infinity_container_filters = { 
+--                    {index = 1, name = "fast-miniloader", count = 50},
+--                    {index = 2, name = "fast-filter-miniloader", count = 50},
+--                    {index = 3, name = "fast-transport-belt", count = 50},
+--                    {index = 4, name = "fast-underground-belt", count = 50},
+--                    {index = 5, name = "fast-splitter", count = 50},
+--                    {index = 6, name = "fast-inserter", count=50},
+--                    {index = 7, name = "medium-electric-pole", count=50},
+--                    {index = 8, name = "big-electric-pole", count=50},
+--                    {index = 9, name = "pipe", count=50},
+--                    {index = 10, name = "pipe-to-ground", count=50},
+--                    {index = 11, name = "assembling-machine-2", count=50},
+--                    {index = 12, name = "electric-mining-drill", count=50},
+--                    {index = 13, name = "steel-furnace", count=50},
+--                    {index = 14, name = "construction-robot", count=50},
+--                    {index = 15, name = "roboport", count = 10},
+--                    {index = 16, name = "logistic-chest-storage", count = 50},
+--                    {index = 17, name = "filter-inserter", count=50 },
+--                    {index = 18, name = "ore-crusher", count=50 },
+--        }, },  },
 
 --        { shape="rect", name="infinity-chest", x=50,   y=-52,  height=1, width=1,
 --            props = { minable=false, operable=false, destructible=false, force="neutral", 
@@ -473,8 +473,8 @@ scenario.config.krastorioResources = {
 
         { shape="rect", type="copper-ore",   x=32,  y =4, height=14, width=36,  amount=40000,  },
 
-        { shape="rect", type="rare-metals",     x=32,  y =30, height=12, width=12,  amount=400000,  },
-        { shape="rect", type="imersite",     x=34,  y =47, height=1, width=1,  amount=400000,  },
+--        { shape="rect", type="rare-metals",     x=32,  y =30, height=12, width=12,  amount=400000,  },
+--        { shape="rect", type="imersite",     x=34,  y =47, height=1, width=1,  amount=400000,  },
         
         { shape="rect", type="crude-oil", x=72, y=-6, height=1, amount=500000,  },
         { shape="rect", type="crude-oil", x=72, y= 0, height=1, amount=500000,  },
@@ -673,7 +673,7 @@ scenario.config.spawnResources = scenario.config.vanillaResources;
 -- scenario.config.spawnResources = scenario.config.angelsResources;
 -- scenario.config.spawnResources = scenario.config.krastorioResources;
 -- scenario.config.spawnResources = scenario.config.omniResources;
---scenario.config.spawnResources = scenario.config.industrialRevolutionResources;
+-- scenario.config.spawnResources = scenario.config.industrialRevolutionResources;
 -- scenario.config.spawnResources = scenario.config.industrialPlusKrastorioResources;
 -- scenario.config.spawnResources = scenario.config.seaBlockResources;
 -- scenario.config.spawnResources = scenario.config.pyanodonResources;
@@ -795,18 +795,18 @@ scenario.config.safe_area =
     {
         -- Safe area has no aliens
         -- This is the radius in tiles of safe area.
-        safe_radius = CHUNK_SIZE*6,
+        safe_radius = CHUNK_SIZE*3,
 
         -- Warning area has significantly reduced aliens
         -- This is the radius in tiles of warning area.
-        warn_radius = CHUNK_SIZE*16,
+        warn_radius = CHUNK_SIZE*8,
 
         -- 1 : X (spawners alive : spawners destroyed) in this area
         warn_reduction_fraction = 0.05,
 
         -- Danger area has slightly reduce aliens
         -- This is the radius in tiles of danger area.
-        danger_radius = CHUNK_SIZE*48,
+        danger_radius = CHUNK_SIZE*24,
 
         -- 1 : X (spawners alive : spawners destroyed) in this area
         danger_reduction_fraction = 0.2,
@@ -943,10 +943,10 @@ scenario.config.fermatSpiralSpawns = {
     spacing = 1280,
     
     -- describe the spawn crop circle
-    land = 60,
+    land = 77,
     moat = 10,   -- additional to land
     trees = 3,  -- included in the land
-    size = 70,  -- should be land + moat
+    size = 87,  -- should be land + moat
     craterSize = 0,  -- size of impact crater (greater than size)
     
     resources = scenario.config.spawnResources,

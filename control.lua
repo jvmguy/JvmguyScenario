@@ -56,8 +56,8 @@ require("lib/frontier_silo")
 
 toxicJungle = require("lib/ToxicJungle")
 
-spawnGenerator = require("lib/FermatSpiralSpawns");
--- spawnGenerator = require("lib/RiverworldSpawns");
+-- spawnGenerator = require("lib/FermatSpiralSpawns");
+spawnGenerator = require("lib/RiverworldSpawns");
 -- spawnGenerator = require("lib/BunkerSpawns");
 
 local terrainGenerator = nil;
@@ -336,7 +336,7 @@ Event.register(defines.events.on_robot_built_entity, jvm.on_robot_built_entity)
 -- debug code from Mylon to detect possible causes for desync
 --Time for the debug code.  If any (not global.) globals are written to at this point, an error will be thrown.
 --eg, x = 2 will throw an error because it's not global.x or local x
-if true then
+if false then
     setmetatable(_G, {
          __newindex = function(_, n, v)
              logInfo("", "Attempt to write to undeclared var " .. n)
