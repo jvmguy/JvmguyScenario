@@ -6,6 +6,12 @@ require("oarc_utils")
 
 local M = {}
 
+function RocketSiloContains(chunkArea)
+    -- center of the chunk
+    local cpos = { x=chunkArea.left_top.x+16, y=chunkArea.left_top.y+16 }
+    return DistanceFromPoint( cpos, global.siloPosition) < 95;
+end
+
 local function ChunkContains( chunk, pt )
         return pt.x >= chunk.left_top.x and pt.x < chunk.right_bottom.x and
             pt.y >= chunk.left_top.y and pt.y < chunk.right_bottom.y;
@@ -15,7 +21,7 @@ end
 -- Create a rocket silo
 local function CreateRocketSilo(surface, chunkArea)
     if CheckIfInArea(global.siloPosition, chunkArea) then
-
+        
         -- Delete any entities beneat the silo?
         for _, entity in pairs(surface.find_entities_filtered{area = {{global.siloPosition.x-50, global.siloPosition.y-50},{global.siloPosition.x+50, global.siloPosition.y+50}}}) do
             entity.destroy()
@@ -243,7 +249,7 @@ function BuildSiloAttempt(event)
 --        end
 --    end
 
-    if DistanceFromPoint( epos, global.siloPosition) < 5 then
+    if DistanceFromPoint( epos, global.siloPosition) < scenario.config.silo.buildRadius then
         if (event.created_entity.name ~= "entity-ghost") then
             SendBroadcastMsg("Rocket silo has been built!")
         end

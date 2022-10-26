@@ -10,7 +10,17 @@ local function SpawnPoint(n)
     -- degenerate spiral that just alternates on either side of the axis
     local n = scenario.config.riverworld.firstSpawnPoint + n
     local spacing = scenario.config.riverworld.spacing
-    return PolarToCartesian({ r=spacing * n / 2, theta= (n * math.pi ) })
+    local pos = PolarToCartesian({ r=spacing * n / 2, theta= (n * math.pi ) })
+    -- for terrain generator
+    if terrainGenerator ~= nil then
+	    local lx = math.floor(pos.x/96)*96+48
+	    local ly = math.floor(pos.y/96)*96+48
+	    if (ly < 0) then
+	        ly = ly - 32
+	    end
+    end
+    pos = { x=lx, y=ly }
+    return pos
 end
 
   
@@ -354,9 +364,18 @@ end
 function M.CreateSpawn(surface, spawnPos, chunkArea)
     local config = M.GetConfig()
     ClearNearbyEnemies(surface, chunkArea, spawnPos)
-    CreateCropOctagon(surface, spawnPos, chunkArea, config.land, config.trees, config.moat)
-    if config.concrete then
-        PaveWithConcrete( surface, chunkArea, spawnPos, config.land);
+    if (terrainGenerator == nil) then
+        CreateCropOctagon(surface, spawnPos, chunkArea, config.land, config.trees, config.moat)
+        if config.concrete then
+            PaveWithConcrete( surface, chunkArea, spawnPos, config.land);
+        end
+    else
+        local radius = 64
+        RemoveResources(surface, spawnPos, chunkArea, radius)
+        RemoveCliffs(surface, spawnPos, chunkArea, radius)
+        if config.concrete then
+            PaveWithConcrete( surface, chunkArea, spawnPos, radius);
+        end
     end
 end
 
@@ -417,23 +436,6 @@ function M.ChunkGenerated(event)
         end
      end
 end
-
---function M.CreateGameSurfaces()
---    local config = M.GetConfig()
---    local surfaces = config.surfaces;
---    for _,surf in pairs(surfaces) do
---        local mapSettings = {}
---        mapSettings = util.merge({
---            global.MapGenSettings.waterworld,
---        });
---        
---        local surface = game.create_surface(surf.name,mapSettings)
---        if surf.freezeTime then
---            surface.freeze_daytime = true;
---            surface.daytime = surf.freezeTime;
---        end
---    end
---end
 
 function M.ConfigureGameSurface()
     local config = M.GetConfig()

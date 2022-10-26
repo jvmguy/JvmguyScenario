@@ -19,9 +19,7 @@ function PaveWithConcrete( surface, chunkArea, spawnPos, landRadius)
     local tiles = {};
     for y=chunkArea.left_top.y, chunkArea.right_bottom.y-1 do
         for x = chunkArea.left_top.x, chunkArea.right_bottom.x-1 do
-            local distVar1 = math.floor(math.max(math.abs(spawnPos.x - x), math.abs(spawnPos.y - y)))
-            local distVar2 = math.floor(math.abs(spawnPos.x - x) + math.abs(spawnPos.y - y))
-            local distVar = math.max(distVar1, distVar2 * 0.707);
+            local distVar = distFunc( spawnPos.x, spawnPos.y, x, y)
             if distVar < landRadius then
                 table.insert(tiles, {name = "concrete", position = {x,y}})
             end
@@ -117,22 +115,29 @@ function CreateCropOctagon(surface, centerPos, chunkArea, landRadius, treeWidth,
         end
         setTiles(surface, waterTiles, true);
     end
+    RemoveResources(surface, centerPos, chunkArea, landRadius+moatWidth)
+    RemoveCliffs(surface, centerPos, chunkArea, landRadius+moatWidth)
+end
 
+function RemoveResources(surface, centerPos, chunkArea, radius)
     -- remove resources in the immediate areas?
     for key, entity in pairs(surface.find_entities_filtered({area=chunkArea, type= "resource"})) do
         if entity and entity.valid then
             local distVar = distFunc( centerPos.x, centerPos.y, entity.position.x, entity.position.y);
-            if distVar < landRadius+moatWidth then
+            if distVar < radius then
                 entity.destroy()
             end
         end
     end
+end
+
+function RemoveCliffs(surface, centerPos, chunkArea, radius)    
     -- remove cliffs in the immediate areas?
     for key, entity in pairs(surface.find_entities_filtered({area=chunkArea, type= "cliff"})) do
         --Destroying some cliffs can cause a chain-reaction.  Validate inputs.
         if entity and entity.valid then
             local distVar = distFunc( centerPos.x, centerPos.y, entity.position.x, entity.position.y);
-            if distVar < landRadius+moatWidth then
+            if distVar < radius then
                 entity.destroy()
             end
         end

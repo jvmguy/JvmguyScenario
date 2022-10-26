@@ -60,9 +60,9 @@ toxicJungle = require("lib/ToxicJungle")
 spawnGenerator = require("lib/RiverworldSpawns");
 -- spawnGenerator = require("lib/BunkerSpawns");
 
-local terrainGenerator = nil;
+terrainGenerator = nil;
 -- terrainGenerator = require("lib/GeometricTerrain");
--- terrainGenerator = require("lib/OctoTile");
+terrainGenerator = require("lib/OctoTile2");
 
 sharedSpawns = require("lib/shared_spawns");
 
@@ -187,7 +187,6 @@ function jvm.on_chunk_generated(event)
         if terrainGenerator ~= nil then
             terrainGenerator.ChunkGenerated(event);
         end
-        global.customChunk = false;
     end
 end
 
