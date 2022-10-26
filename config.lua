@@ -326,7 +326,7 @@ scenario.config.noResources = {
         },  },
 }
 
-RESOURCE_MULT = 2
+RESOURCE_MULT = 3
 scenario.config.vanillaResources = {
 --        { shape="rect", name="steel-chest", x=42,   y=-24, height=2, width=2, contents = { {name = "landfill", count=4800 } },  },
         { shape="rect", name="steel-chest", x=42,   y=-18, height=2, width=2, contents = { {name = "iron-plate", count=1000 } },  },
@@ -390,14 +390,14 @@ scenario.config.vanillaGeoResources = {
 --            {name = "assembling-machine-1", count=10},
         },  },
     
-        { shape="rect", type="coal",         x=-15,  y=-15, height=15, width=15,  amount=RESOURCE_MULT*3000,  },
-        { shape="rect", type="stone",        x=0,  y=-15, height=15, width=15,  amount=RESOURCE_MULT*1000,  },
-        { shape="rect", type="copper-ore",   x=-15,  y=0,  height=15, width=15,  amount=RESOURCE_MULT*2000,  },
-        { shape="rect", type="iron-ore",     x=0,  y =0, height=15, width=15, amount=RESOURCE_MULT*2000,  },
+        { shape="rect", type="coal",         x=-17,  y=-17, height=15, width=15,  amount=RESOURCE_MULT*3000,  },
+        { shape="rect", type="stone",        x=1,    y=-17, height=15, width=15,  amount=RESOURCE_MULT*1000,  },
+        { shape="rect", type="copper-ore",   x=-17,  y=1,   height=15, width=15,  amount=RESOURCE_MULT*2000,  },
+        { shape="rect", type="iron-ore",     x=1,    y=1,   height=15, width=15, amount=RESOURCE_MULT*2000,  },
         
-        { shape="rect", type="crude-oil", x=14, y=-6, height=1, amount=RESOURCE_MULT*2000000,  },
-        { shape="rect", type="crude-oil", x=14, y= 0, height=1, amount=RESOURCE_MULT*2000000,  },
-        { shape="rect", type="crude-oil", x=14, y= 6, height=1, amount=RESOURCE_MULT*2000000,  },
+        { shape="rect", type="crude-oil", x=-1, y=-7,  height=1, amount=RESOURCE_MULT*2000000,  },
+        { shape="rect", type="crude-oil", x=-1, y= -1, height=1, amount=RESOURCE_MULT*2000000,  },
+        { shape="rect", type="crude-oil", x=-1, y= 5,  height=1, amount=RESOURCE_MULT*2000000,  },
 }
 
 scenario.config.voidResources = {

@@ -12,9 +12,13 @@ local function SpawnPoint(n)
     local spacing = scenario.config.riverworld.spacing
     local pos = PolarToCartesian({ r=spacing * n / 2, theta= (n * math.pi ) })
     -- for terrain generator
+    local lx = pos.x
+    local ly = pos.y
+    -- OctoTile2 terrain generator requires spawn adjustment
+    -- Move this into terrain generator?
     if terrainGenerator ~= nil then
-	    local lx = math.floor(pos.x/96)*96+48
-	    local ly = math.floor(pos.y/96)*96+48
+	    lx = math.floor(pos.x/96)*96+48
+	    ly = math.floor(pos.y/96)*96+48
 	    if (ly < 0) then
 	        ly = ly - 32
 	    end
@@ -401,6 +405,16 @@ function CallbackAddSpawnTag(args)
     AddSpawnTag(args.surface, args.area, args.spawnPos);
 end
 
+function M.IsSpawnChunk(chunkArea)
+        local midPoint = {x = (chunkArea.left_top.x + chunkArea.right_bottom.x)/2,
+                            y = (chunkArea.left_top.y + chunkArea.right_bottom.y)/2 } 
+        local spawnPos = NearestSpawn( global.allSpawns, midPoint)
+        if DistanceFromPoint( midPoint, spawnPos ) <= 32 then
+            return true
+        end
+        return false; 
+end
+
 -- This is the main function that creates the spawn area
 -- Provides resources, land and a safe zone
 function M.ChunkGenerated(event)
@@ -434,6 +448,12 @@ function M.ChunkGenerated(event)
         if config.seablock then
             Scheduler.schedule(game.tick+42, ReplaceLandWithWater, { surface= surface, area = chunkArea, spawnPos=spawnPos } )
         end
+        
+        if terrainGenerator ~= nil and not global.customChunk then
+            if (M.IsSpawnChunk(chunkArea)) then
+                terrainGenerator.FillTiles( terrainGenerator.spawnDesign, surface, chunkArea )
+            end
+        end        
      end
 end
 
