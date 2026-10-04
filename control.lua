@@ -62,7 +62,7 @@ spawnGenerator = require("lib/RiverworldSpawns");
 
 terrainGenerator = nil;
 -- terrainGenerator = require("lib/GeometricTerrain");
-terrainGenerator = require("lib/OctoTile2");
+-- terrainGenerator = require("lib/OctoTile2");
 
 sharedSpawns = require("lib/shared_spawns");
 
