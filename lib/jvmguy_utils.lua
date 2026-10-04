@@ -74,18 +74,7 @@ function CreateCropOctagon(surface, centerPos, chunkArea, landRadius, treeWidth,
             -- Fill in all unexpected water in a circle
             if (distVar < landRadius) then
                 local tile = surface.get_tile(i,j)
-                local is_water = false
-                if tile and tile.collides_with then
-                    if tile.collides_with("water-tile") or tile.collides_with("water") then
-                        is_water = true
-                    end
-                end
-                if tile and not is_water then
-                    local tile_name = tile.name or ""
-                    if tile_name:find("water") or tile_name == "deepwater" or tile_name == "water" then
-                        is_water = true
-                    end
-                end
+                local is_water = tile and tile.collides_with("water_tile")
                 if (is_water or ENABLE_SPAWN_FORCE_GRASS) then
                     table.insert(dirtTiles, {name = "grass-1", position ={i,j}})
                 end
