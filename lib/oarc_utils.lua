@@ -468,7 +468,12 @@ end
 -- Adjust alien params
 function ConfigureAlienStartingParams()
     if game.map_settings and game.map_settings.enemy_evolution then
-        game.map_settings.enemy_evolution.time_factor = 0
+        local enemy_force = game.forces['enemy']
+        if enemy_force and enemy_force.set_evolution_factor_by_time then
+            pcall(function() enemy_force.set_evolution_factor_by_time(0) end)
+        else
+            game.map_settings.enemy_evolution.time_factor = 0
+        end
         if game.map_settings.enemy_evolution.destroy_factor ~= nil and ENEMY_DESTROY_FACTOR_DIVISOR ~= nil then
             game.map_settings.enemy_evolution.destroy_factor = game.map_settings.enemy_evolution.destroy_factor / ENEMY_DESTROY_FACTOR_DIVISOR
         end
