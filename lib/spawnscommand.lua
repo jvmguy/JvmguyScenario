@@ -10,12 +10,12 @@ local function doprint(msg)
         game.player.print(msg);
     else
         local write_fn = nil
-        if game and game.write_file then
-            write_fn = game.write_file
+        if helpers and helpers.write_file then
+            write_fn = helpers.write_file
         elseif script and script.write_file then
             write_fn = script.write_file
-        elseif helpers and helpers.write_file then
-            write_fn = helpers.write_file
+        elseif game and game.write_file then
+            write_fn = game.write_file
         end
         if write_fn then
             pcall(function() write_fn("log.txt", msg .. "\n" , true, 0) end)
