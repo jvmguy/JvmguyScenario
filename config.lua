@@ -786,6 +786,7 @@ AUTOFILL_FLAMETHROWER_AMMO_QUANTITY=20
 --------------------------------------------------------------------------------
 
 -- DEBUG prints for me
+if not global then global = {} end
 global.oarcDebugEnabled = false
 global.jvmguyDebugEnabled = false
 
