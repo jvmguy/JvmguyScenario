@@ -470,7 +470,7 @@ function ConfigureAlienStartingParams()
     if game.map_settings and game.map_settings.enemy_evolution then
         local enemy_force = game.forces['enemy']
         if enemy_force and enemy_force.set_evolution_factor_by_time then
-            pcall(function() enemy_force.set_evolution_factor_by_time(0) end)
+            enemy_force.set_evolution_factor_by_time(0)
         else
             game.map_settings.enemy_evolution.time_factor = 0
         end
