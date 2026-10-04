@@ -5,7 +5,18 @@ end
 
 function logInfo(playerName, msg)
     if msg ~= nil then
-        game.write_file("infolog.txt", game.tick .. ": " .. playerName .. ": " .. msg .. "\n", true, 0);
+        local tick = (game and game.tick) or (script and script.tick) or 0
+        local write_fn = nil
+        if game and game.write_file then
+            write_fn = game.write_file
+        elseif script and script.write_file then
+            write_fn = script.write_file
+        elseif helpers and helpers.write_file then
+            write_fn = helpers.write_file
+        end
+        if write_fn then
+            pcall(function() write_fn("infolog.txt", tick .. ": " .. playerName .. ": " .. msg .. "\n", true, 0) end)
+        end
     end
 end
 
