@@ -83,7 +83,7 @@ my_color_red = {r=1,g=0.1,b=0.1}
 -- Print debug only to me while testing.
 -- Should remove this if you are hosting it yourself.
 function DebugPrint(msg)
-    if ((game.players["Oarc"] ~= nil) and (global.oarcDebugEnabled)) then
+    if ((game.players["Oarc"] ~= nil) and (storage.oarcDebugEnabled)) then
         game.players["Oarc"].print("DEBUG: " .. msg)
     end
 end

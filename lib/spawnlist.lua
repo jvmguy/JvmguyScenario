@@ -37,7 +37,7 @@ local function ExpandSpawnListGui(player)
         scrollFrame.horizontal_scroll_policy = "auto"
         scrollFrame.vertical_scroll_policy = "always"
         
-        for _,spawn in pairs(global.allSpawns) do
+        for _,spawn in pairs(storage.allSpawns) do
             if spawn then
             -- if spawn.used or true then
                 local spawnid = "spawn " .. spawn.seq

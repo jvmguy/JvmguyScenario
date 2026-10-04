@@ -33,7 +33,7 @@ local MAXY=4096
 local MAXY2 = 2*MAXY
 
 
-global.regrow = {
+storage.regrow = {
     -- map of all chunks
     map = {},
     
@@ -62,14 +62,14 @@ local function addToLRU(mapEntry, expiry)
     if mapEntry.status == CS_FORCE then
         mapEntry.lruTime = 0;
     end
-    local lru = global.regrow.lru;
+    local lru = storage.regrow.lru;
     mapEntry.inLRU = true
     mapEntry.lruTime = math.max(mapEntry.lruTime, expiry);
     jvmHeap.insert( lru, mapEntry )
 end
 
 local function removeFromLRU(mapEntry)
-    local lru = global.regrow.lru;
+    local lru = storage.regrow.lru;
     jvmHeap.remove( lru, mapEntry )
     mapEntry.inLRU = false
 end
@@ -80,7 +80,7 @@ end
 
 local function getMapEntry(chunkPos)
     local zindex = zIndexFromChunkPos(chunkPos);
-    return global.regrow.map[zindex]
+    return storage.regrow.map[zindex]
 end
 
 local function newMapEntry(chunkPos)
@@ -95,7 +95,7 @@ local function newMapEntry(chunkPos)
         lruTime=0,
         index=0,    -- used by the heap
     }
-    global.regrow.map[zindex] = result
+    storage.regrow.map[zindex] = result
     return result
 end
  
@@ -186,11 +186,11 @@ local function chunkHasResources(mapEntry)
 end
 
 local function refreshPlayerArea()
-    global.regrow.playerRefreshIndex = global.regrow.playerRefreshIndex + 1
-    if (global.regrow.playerRefreshIndex > #game.connected_players) then
-        global.regrow.playerRefreshIndex = 1
+    storage.regrow.playerRefreshIndex = storage.regrow.playerRefreshIndex + 1
+    if (storage.regrow.playerRefreshIndex > #game.connected_players) then
+        storage.regrow.playerRefreshIndex = 1
     end
-    local player = game.connected_players[global.regrow.playerRefreshIndex] 
+    local player = game.connected_players[storage.regrow.playerRefreshIndex] 
     if (player) then
         local chunkPos = tileToChunk(player.position)
         markRange(chunkPos, 4, defaultExpiry())
@@ -203,8 +203,8 @@ local function removeGarbageChunks()
     local time = game.tick
     local count  = 0
     local removed = 0
-    local map = global.regrow.map
-    local lru = global.regrow.lru
+    local map = storage.regrow.map
+    local lru = storage.regrow.lru
     local expiry = defaultExpiry();
     while true do
         local mapEntry = jvmHeap.head(lru);
@@ -271,10 +271,10 @@ function M.onTick()
     end
 
 --    -- Catch force remove flag
-    if (game.tick == global.regrow.forceRemovalTime+60) then
+    if (game.tick == storage.regrow.forceRemovalTime+60) then
         SendBroadcastMsg("Map cleanup in 10 seconds...")
     end
-    if (game.tick == global.regrow.forceRemovalTime+660) then
+    if (game.tick == storage.regrow.forceRemovalTime+660) then
         removeGarbageChunks()
         logAndBroadcast("", "Map cleanup done...")
     end
@@ -371,11 +371,11 @@ end
 
 function M.markForRemoval(pos)
     markForForcedCollection( tileToChunk(pos), 5)
-    global.regrow.forceRemovalTime = game.tick
+    storage.regrow.forceRemovalTime = game.tick
 end
 
 function M.forceCollectSpawn(spawnNumber)
-    M.markForRemoval(global.allSpawns[spawnNumber])
+    M.markForRemoval(storage.allSpawns[spawnNumber])
 end
 
 function M.regrowStatus(x,y)
@@ -385,7 +385,7 @@ function M.regrowStatus(x,y)
         local inLRU = "n"
         if mapEntry.inLRU then inLRU = "y" end
         local timeToLive = mapEntry.lruTime - game.tick
-        local lru = global.regrow.lru
+        local lru = storage.regrow.lru
         game.print("chunk " .. mapEntry.x .. "," .. mapEntry.y
          .. " status: " .. mapEntry.status
          .. " inLRU: " .. inLRU

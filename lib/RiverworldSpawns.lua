@@ -172,7 +172,7 @@ function M.InitSpawnPoint(n)
    spawn.createdFor = nil;
    spawn.used = false;
    spawn.seq = n
-   global.allSpawns[n] = spawn;
+   storage.allSpawns[n] = spawn;
 end
 
 local function GenerateMoat(surface, chunkArea, moatRect)
@@ -408,7 +408,7 @@ end
 function M.IsSpawnChunk(chunkArea)
         local midPoint = {x = (chunkArea.left_top.x + chunkArea.right_bottom.x)/2,
                             y = (chunkArea.left_top.y + chunkArea.right_bottom.y)/2 } 
-        local spawnPos = NearestSpawn( global.allSpawns, midPoint)
+        local spawnPos = NearestSpawn( storage.allSpawns, midPoint)
         if DistanceFromPoint( midPoint, spawnPos ) <= 32 then
             return true
         end
@@ -432,7 +432,7 @@ function M.ChunkGenerated(event)
         local chunkArea = event.area
         local midPoint = {x = (chunkArea.left_top.x + chunkArea.right_bottom.x)/2,
                             y = (chunkArea.left_top.y + chunkArea.right_bottom.y)/2 } 
-        local spawnPos = NearestSpawn( global.allSpawns, midPoint)
+        local spawnPos = NearestSpawn( storage.allSpawns, midPoint)
         
         -- Common spawn generation code.
         if spawnPos ~= nil then
@@ -449,7 +449,7 @@ function M.ChunkGenerated(event)
             Scheduler.schedule(game.tick+42, ReplaceLandWithWater, { surface= surface, area = chunkArea, spawnPos=spawnPos } )
         end
         
-        if terrainGenerator ~= nil and not global.customChunk then
+        if terrainGenerator ~= nil and not storage.customChunk then
             if (M.IsSpawnChunk(chunkArea)) then
                 terrainGenerator.FillTiles( terrainGenerator.spawnDesign, surface, chunkArea )
             end

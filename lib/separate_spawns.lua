@@ -13,7 +13,7 @@
 function SeparateSpawnsPlayerCreated(event)
     local player = game.players[event.player_index]
     player.force = MAIN_FORCE
-    global.playerCooldowns[player.name] = {setRespawn=event.tick}
+    storage.playerCooldowns[player.name] = {setRespawn=event.tick}
     DisplayWelcomeTextGui(player)
 end
 
@@ -137,7 +137,7 @@ end
 
 
 function GetUniqueSpawn(name)
-    for _,spawn in pairs(global.allSpawns) do
+    for _,spawn in pairs(storage.allSpawns) do
         if spawn ~= nil and spawn.createdFor == name then
             return spawn
         end
@@ -149,9 +149,9 @@ function RemovePlayer(player)
 
     -- TODO dump items into a chest.
 
-    -- Clear out global variables for that player???
-    if (global.playerSpawns[player.name] ~= nil) then
-        global.playerSpawns[player.name] = nil;
+    -- Clear out storage variables for that player???
+    if (storage.playerSpawns[player.name] ~= nil) then
+        storage.playerSpawns[player.name] = nil;
     end
 
     local uniqueSpawn = GetUniqueSpawn(player.name);
@@ -171,8 +171,8 @@ function RemovePlayer(player)
     end
 
     -- remove that player's cooldown setting
-    if (global.playerCooldowns[player.name] ~= nil) then
-        global.playerCooldowns[player.name] = nil;
+    if (storage.playerCooldowns[player.name] ~= nil) then
+        storage.playerCooldowns[player.name] = nil;
     end
 
     sharedSpawns.removePlayer(player.name);
@@ -202,7 +202,7 @@ end
 function GetNumberOfAvailableSoloSpawns()
     local count = 0
 
-    for _,spawn in pairs(global.allSpawns) do
+    for _,spawn in pairs(storage.allSpawns) do
         if spawn ~= nil and not spawn.used then
             count = count+1
         end
@@ -218,26 +218,26 @@ end
 function InitSpawnGlobalsAndForces()
     -- Contains an array of all player spawns
     -- A secondary array tracks whether the character will respawn there.
-    if (global.allSpawns == nil) then
-        global.allSpawns = {}
+    if (storage.allSpawns == nil) then
+        storage.allSpawns = {}
     end
-    if (global.playerSpawns == nil) then
-        global.playerSpawns = {}
+    if (storage.playerSpawns == nil) then
+        storage.playerSpawns = {}
     end
 
     -- InitSpawnPoint( 0, 0, 0);
     local config = spawnGenerator.GetConfig()
     for n = 1,config.numSpawnPoints do
         spawnGenerator.InitSpawnPoint( n )
-        global.lastSpawn = n
+        storage.lastSpawn = n
     end
     -- another spawn for admin. admin gets the last spawn
     if config.extraSpawn ~= nil and config.extraSpawn >  config.numSpawnPoints then
         spawnGenerator.InitSpawnPoint( config.extraSpawn);
     end
 
-    if (global.playerCooldowns == nil) then
-        global.playerCooldowns = {}
+    if (storage.playerCooldowns == nil) then
+        storage.playerCooldowns = {}
     end
 
     local gameForce = game.create_force(MAIN_FORCE)
@@ -255,13 +255,13 @@ end
 function AddSpawn()
     -- used as a command to expand in-game number of spawns
     -- if extraSpawn is configured, this does not work correctly
-    local n = global.lastSpawn + 1;
+    local n = storage.lastSpawn + 1;
     local config = spawnGenerator.GetConfig()
     if config.extraSpawn ~= nil and n == config.extraSpawn then
         n = n + 1
     end
     spawnGenerator.InitSpawnPoint( n )
-    global.lastSpawn = n;
+    storage.lastSpawn = n;
 end
 
 function CheckIfInChunk(x, y, chunkArea)
@@ -329,7 +329,7 @@ function GenerateStartingResources(surface, chunkArea, spawnPos)
 end
 
 function DoesPlayerHaveCustomSpawn(player)
-    for name,spawnPos in pairs(global.playerSpawns) do
+    for name,spawnPos in pairs(storage.playerSpawns) do
         if (player.name == name and spawnPos ~= nil) then
             return true
         end
@@ -338,13 +338,13 @@ function DoesPlayerHaveCustomSpawn(player)
 end
 
 function ChangePlayerSpawn(player, pos, surfaceName, seq)
-    if global.playerSpawns[player.name] == nil then
-        global.playerSpawns[player.name] = { x=pos.x, y=pos.y, surface=surfaceName, seq=seq }
+    if storage.playerSpawns[player.name] == nil then
+        storage.playerSpawns[player.name] = { x=pos.x, y=pos.y, surface=surfaceName, seq=seq }
     else
-        global.playerSpawns[player.name].x = pos.x;
-        global.playerSpawns[player.name].y = pos.y;
-        global.playerSpawns[player.name].surface = surfaceName;
-        global.playerSpawns[player.name].seq = seq;
+        storage.playerSpawns[player.name].x = pos.x;
+        storage.playerSpawns[player.name].y = pos.y;
+        storage.playerSpawns[player.name].surface = surfaceName;
+        storage.playerSpawns[player.name].seq = seq;
     end
 end
 
@@ -375,7 +375,7 @@ function SendPlayerToSpawn(player)
     local surface = game.surfaces[GAME_SURFACE_NAME];
     local spawn;
     if (DoesPlayerHaveCustomSpawn(player)) then
-        spawn = global.playerSpawns[player.name]
+        spawn = storage.playerSpawns[player.name]
     else
         spawn = game.forces[MAIN_FORCE].get_spawn_position(GAME_SURFACE_NAME)
     end
@@ -384,7 +384,7 @@ end
 
 function GetClosestUniqueSpawn(surface, position)
     if surface.name == GAME_SURFACE_NAME then
-        return NearestSpawn( global.allSpawns, position);
+        return NearestSpawn( storage.allSpawns, position);
     end
     return nil;
 end

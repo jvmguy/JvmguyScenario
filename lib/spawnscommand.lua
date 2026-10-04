@@ -35,11 +35,11 @@ end
 
 commands.remove_command("spawns");
 commands.add_command("spawns", "info about the spawns", function(command)
-    local spawn = global.allSpawns[tonumber(command.parameter)];    
+    local spawn = storage.allSpawns[tonumber(command.parameter)];    
     if spawn ~= nil then
         printSpawn(spawn);
     else
-        for _,spawn in pairs(global.allSpawns) do
+        for _,spawn in pairs(storage.allSpawns) do
             printSpawn(spawn);
         end
     end

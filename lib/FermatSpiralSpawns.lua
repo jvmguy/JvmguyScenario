@@ -50,7 +50,7 @@ function M.InitSpawnPoint(n)
    spawn.createdFor = nil;
    spawn.used = false;
    spawn.seq = n
-   table.insert(global.allSpawns, spawn)
+   table.insert(storage.allSpawns, spawn)
 end
 
 
@@ -191,7 +191,7 @@ function M.InitSpawnPoint(n)
    spawn.createdFor = nil;
    spawn.used = false;
    spawn.seq = n
-   global.allSpawns[n] = spawn;
+   storage.allSpawns[n] = spawn;
 end
 
 function M.CreateSpawn(surface, spawnPos, chunkArea)
@@ -229,7 +229,7 @@ function M.ChunkGenerated(event)
         local chunkArea = event.area
         local midPoint = {x = (chunkArea.left_top.x + chunkArea.right_bottom.x)/2,
                             y = (chunkArea.left_top.y + chunkArea.right_bottom.y)/2 } 
-        local spawnPos = NearestSpawn( global.allSpawns, midPoint)
+        local spawnPos = NearestSpawn( storage.allSpawns, midPoint)
         
         -- Common spawn generation code.
         if spawnPos ~= nil then

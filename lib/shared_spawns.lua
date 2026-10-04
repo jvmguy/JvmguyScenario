@@ -10,21 +10,21 @@ local M = {};
 -- local sharedSpawnExample3 = {openAccess=true,
 --                             position={x=-200,y=-200},
 --                             players={"A", "B", "C", "D"}}
--- global.sharedSpawns = {testName1=sharedSpawnExample1,
+-- storage.sharedSpawns = {testName1=sharedSpawnExample1,
 --                        testName2=sharedSpawnExample2,
 --                        testName3=sharedSpawnExample3}
 
 function M.init()
-    if (global.sharedSpawns == nil) then
-        global.sharedSpawns = {}
+    if (storage.sharedSpawns == nil) then
+        storage.sharedSpawns = {}
     end
-    global.sharedSpawnCount = 0
+    storage.sharedSpawnCount = 0
 end
 
 
 function M.removePlayer(forPlayerName)
     -- Remove from shared spawn player slots (need to search all)
-    for sskey,sharedSpawn in pairs(global.sharedSpawns) do
+    for sskey,sharedSpawn in pairs(storage.sharedSpawns) do
         local players = 0
         for key,playerName in pairs(sharedSpawn.players) do
             if playerName ~= nil then
@@ -38,8 +38,8 @@ function M.removePlayer(forPlayerName)
         end
         if players == 0 then
             logInfo(forPlayerName, "Deleting shared spawn " .. sskey)
-            global.sharedSpawns[sskey] = nil;
-            global.allSpawns[sharedSpawn.seq].sharedKey = nil;
+            storage.sharedSpawns[sskey] = nil;
+            storage.allSpawns[sharedSpawn.seq].sharedKey = nil;
         end
     end
 end
@@ -62,7 +62,7 @@ function M.addPlayerToSharedSpawn(sharedSpawn, forPlayerName)
 end
 
 function M.findSharedSpawn(forPlayerName)
-    for _,sharedSpawn in pairs(global.sharedSpawns) do
+    for _,sharedSpawn in pairs(storage.sharedSpawns) do
         if IsPlayerInSpawn(sharedSpawn, forPlayerName) then
             return sharedSpawn
         end
@@ -71,7 +71,7 @@ function M.findSharedSpawn(forPlayerName)
 end
 
 function M.createNewSharedSpawn(player)
-    local playerSpawn = global.playerSpawns[player.name];
+    local playerSpawn = storage.playerSpawns[player.name];
     local sharedSpawn = M.findSharedSpawn(player.name);
     if sharedSpawn == nil then
         sharedSpawn = {openAccess=true,
@@ -79,11 +79,11 @@ function M.createNewSharedSpawn(player)
                                     surfaceName=playerSpawn.surface,
                                     seq=playerSpawn.seq,
                                     players={ player.name } }
-        global.sharedSpawnCount = global.sharedSpawnCount + 1;
-        local key = "shared spawn " .. global.sharedSpawnCount
-        global.sharedSpawns[key] = sharedSpawn;
-        if global.allSpawns[playerSpawn.seq] ~= nil then
-            global.allSpawns[playerSpawn.seq].sharedKey = key;
+        storage.sharedSpawnCount = storage.sharedSpawnCount + 1;
+        local key = "shared spawn " .. storage.sharedSpawnCount
+        storage.sharedSpawns[key] = sharedSpawn;
+        if storage.allSpawns[playerSpawn.seq] ~= nil then
+            storage.allSpawns[playerSpawn.seq].sharedKey = key;
         end
         logInfo(player.name, "Created " .. key .. " for player " .. player.name )    
     end
@@ -114,7 +114,7 @@ end
 -- is below the threshold.
 function M.getNumberOfAvailableSharedSpawns()
     local count = 0
-    for _,sharedSpawn in pairs(global.sharedSpawns) do
+    for _,sharedSpawn in pairs(storage.sharedSpawns) do
         if (sharedSpawn.openAccess) then
             if (M.getOnlinePlayersAtSharedSpawn(sharedSpawn) < MAX_ONLINE_PLAYERS_AT_SHARED_SPAWN) then
                 count = count+1

@@ -242,14 +242,14 @@ function SpawnOptsGuiClick(event)
         local newSpawn = nil;
         -- Create a new spawn point
         if player.index == 1 and config.extraSpawn ~= nil then
-            newSpawn = global.allSpawns[config.extraSpawn];
+            newSpawn = storage.allSpawns[config.extraSpawn];
         end
         if newSpawn == nil then
-            newSpawn = PickRandomSpawn( global.allSpawns, buttonClicked == "isolated_spawn_far");
+            newSpawn = PickRandomSpawn( storage.allSpawns, buttonClicked == "isolated_spawn_far");
         end
         if newSpawn == nil then
             -- no spawn of the type requested. just pick one
-            newSpawn = PickRandomSpawn( global.allSpawns, buttonClicked ~= "isolated_spawn_far");
+            newSpawn = PickRandomSpawn( storage.allSpawns, buttonClicked ~= "isolated_spawn_far");
         end
         
         
@@ -309,7 +309,7 @@ end
 
 function DistanceFromUsedSpawns( pick )
   local minDist = 999999
-  for key, spawnPos in pairs(global.allSpawns) do
+  for key, spawnPos in pairs(storage.allSpawns) do
     if spawnPos.used then
         local dx = spawnPos.x - pick.x
         local dy = spawnPos.y - pick.y
@@ -389,7 +389,7 @@ function DisplaySharedSpawnOptions(player)
     }
 
     local spawnIndex = 0
-    for spawnName,sharedSpawn in pairs(global.sharedSpawns) do
+    for spawnName,sharedSpawn in pairs(storage.sharedSpawns) do
         if sharedSpawn.openAccess then
             local spotsRemaining = MAX_ONLINE_PLAYERS_AT_SHARED_SPAWN - sharedSpawns.getOnlinePlayersAtSharedSpawn(sharedSpawn)
             if (spotsRemaining > 0) then
@@ -439,7 +439,7 @@ function SharedSpwnOptsGuiClick(event)
     -- Else check for which spawn was selected
     -- If a spawn is removed during this time, the button will not do anything
     else
-        for spawnKey,sharedSpawn in pairs(global.sharedSpawns) do
+        for spawnKey,sharedSpawn in pairs(storage.sharedSpawns) do
             if (buttonClicked == spawnKey) then
                 CreateSpawnCtrlGui(player)
                 ChangePlayerSpawn(player,sharedSpawn.position, GAME_SURFACE_NAME, sharedSpawn.seq)
@@ -499,7 +499,7 @@ function ExpandSpawnCtrlGui(player, tick)
 
 
         -- Sets the player's custom spawn point to their current location
-        if ((tick - global.playerCooldowns[player.name].setRespawn) > RESPAWN_COOLDOWN_TICKS) then
+        if ((tick - storage.playerCooldowns[player.name].setRespawn) > RESPAWN_COOLDOWN_TICKS) then
             spwnCtrls.add{type="button", name="setRespawnLocation", caption="Set New Respawn Location (1 hour cooldown)"}
             spwnCtrls["setRespawnLocation"].style.font = "default-small-semibold"
             spwnCtrls.add{name = "respawn_cooldown_note2", type = "label",
@@ -510,7 +510,7 @@ function ExpandSpawnCtrlGui(player, tick)
             ApplyStyle(spwnCtrls.respawn_cooldown_spacer1, my_spacer_style)   
         else
             spwnCtrls.add{name = "respawn_cooldown_note1", type = "label",
-                    caption="Set Respawn Cooldown Remaining: " .. formattime(RESPAWN_COOLDOWN_TICKS-(tick - global.playerCooldowns[player.name].setRespawn))}
+                    caption="Set Respawn Cooldown Remaining: " .. formattime(RESPAWN_COOLDOWN_TICKS-(tick - storage.playerCooldowns[player.name].setRespawn))}
              spwnCtrls.add{name = "respawn_cooldown_note2", type = "label",
                     caption="This will set your respawn point to your current location."}
             spwnCtrls.add{name = "respawn_cooldown_spacer1", type = "label",
@@ -536,9 +536,9 @@ function SpawnCtrlGuiClick(event)
     -- Sets a new respawn point and resets the cooldown.
     if (name == "setRespawnLocation") then
         if DoesPlayerHaveCustomSpawn(player) then
-            local playerSpawn = global.playerSpawns[player.name];
+            local playerSpawn = storage.playerSpawns[player.name];
             ChangePlayerSpawn(player, player.position, player.surface.name, playerSpawn.seq)
-            global.playerCooldowns[player.name].setRespawn = event.tick
+            storage.playerCooldowns[player.name].setRespawn = event.tick
             ExpandSpawnCtrlGui(player, event.tick) 
             player.print("Re-spawn point updated!")
         end

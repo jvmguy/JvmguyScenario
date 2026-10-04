@@ -5,8 +5,6 @@ local jvmHeap = require("jvm-chunkheap");
 
 local M = {};
 
-global.jvmHeap = M
-
 local config = {
     -- chunks touched by a player's presence last for a short while if nothing is built on it, there are no resources, and no enemies
     chunkTimeoutTicks = 60 * TICKS_PER_MINUTE,
@@ -22,16 +20,30 @@ local MAXY=4096
 local MAXY2 = 2*MAXY
 
 
-global.wipespawn = {
-    -- map of all chunks
-    map = {},
-    
-    -- list of chunks in LRU order 
-    lru = jvmHeap.new(nil);
-    
-    playerRefreshIndex = 1,
-    forceRemovalTime = -1,
-}
+-- persistent state. functions are not allowed in storage, so the LRU heap
+-- is kept in memory only and rebuilt from the map after load.
+if storage.wipespawn == nil then
+    storage.wipespawn = {
+        -- map of all chunks
+        map = {},
+
+        playerRefreshIndex = 1,
+        forceRemovalTime = -1,
+    }
+end
+
+local lruHeap = nil
+local function getLRU()
+    if lruHeap == nil then
+        lruHeap = jvmHeap.new(nil)
+        for _, mapEntry in pairs(storage.wipespawn.map) do
+            if mapEntry.inLRU then
+                jvmHeap.insert(lruHeap, mapEntry)
+            end
+        end
+    end
+    return lruHeap
+end
 
 -- chunk status
 local CS_NORMAL=0   
@@ -43,14 +55,14 @@ local function addToLRU(mapEntry, expiry)
     if mapEntry.status == CS_FORCE then
         mapEntry.lruTime = 0;
     end
-    local lru = global.wipespawn.lru;
+    local lru = getLRU()
     mapEntry.inLRU = true
     mapEntry.lruTime = math.max(mapEntry.lruTime, expiry);
     jvmHeap.insert( lru, mapEntry )
 end
 
 local function removeFromLRU(mapEntry)
-    local lru = global.wipespawn.lru;
+    local lru = getLRU()
     jvmHeap.remove( lru, mapEntry )
     mapEntry.inLRU = false
 end
@@ -61,7 +73,7 @@ end
 
 local function getMapEntry(chunkPos)
     local zindex = zIndexFromChunkPos(chunkPos);
-    return global.wipespawn.map[zindex]
+    return storage.wipespawn.map[zindex]
 end
 
 local function newMapEntry(chunkPos)
@@ -76,7 +88,7 @@ local function newMapEntry(chunkPos)
         lruTime=0,
         index=0,    -- used by the heap
     }
-    global.wipespawn.map[zindex] = result
+    storage.wipespawn.map[zindex] = result
     return result
 end
  
@@ -139,8 +151,8 @@ local function removeGarbageChunks()
     local time = game.tick
     local count  = 0
     local removed = 0
-    local map = global.wipespawn.map
-    local lru = global.wipespawn.lru
+    local map = storage.wipespawn.map
+    local lru = getLRU()
     while true do
         local mapEntry = jvmHeap.head(lru);
         if mapEntry == nil or mapEntry.lruTime > time or count > config.maxGarbage then
@@ -169,10 +181,10 @@ end
 
 function M.onTick()
 --    -- Catch force remove flag
-    if (game.tick == global.wipespawn.forceRemovalTime+60) then
+    if (game.tick == storage.wipespawn.forceRemovalTime+60) then
         logAndBroadcast("", "Map cleanup in 10 seconds...")
     end
-    if (game.tick == global.wipespawn.forceRemovalTime+660) then
+    if (game.tick == storage.wipespawn.forceRemovalTime+660) then
         removeGarbageChunks()
         logAndBroadcast("", "Map cleanup done...")
     end
@@ -199,11 +211,11 @@ end
 
 function M.markForRemoval(pos)
     markForForcedCollection( tileToChunk(pos), 5)
-    global.wipespawn.forceRemovalTime = game.tick
+    storage.wipespawn.forceRemovalTime = game.tick
 end
 
 function M.forceCollectSpawn(spawnNumber)
-    M.markForRemoval(global.allSpawns[spawnNumber])
+    M.markForRemoval(storage.allSpawns[spawnNumber])
 end
 
 function M.status(x,y)
@@ -213,7 +225,7 @@ function M.status(x,y)
         local inLRU = "n"
         if mapEntry.inLRU then inLRU = "y" end
         local timeToLive = mapEntry.lruTime - game.tick
-        local lru = global.wipespawn.lru
+        local lru = getLRU()
         game.print("chunk " .. mapEntry.x .. "," .. mapEntry.y
          .. " status: " .. mapEntry.status
          .. " inLRU: " .. inLRU

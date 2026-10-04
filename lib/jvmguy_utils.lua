@@ -1,6 +1,6 @@
 
-if global.portal == nil then
-    global.portal={}
+if storage.portal == nil then
+    storage.portal={}
 end
 
 function distFunc( cx, cy, ix, iy)
@@ -47,7 +47,7 @@ end
 
 function SetTiles(surface, tiles, correct)
     if #tiles >0 then
-        global.customChunk = true;
+        storage.customChunk = true;
         surface.set_tiles(tiles, correct)
     end
 end
@@ -164,7 +164,7 @@ function CreateTeleporter(surface, teleporterPosition, usage)
     for _,item in pairs(scenario.config.teleporter.startItems) do
         car.insert(item);
     end
-    table.insert(global.portal, { unit_number = car.unit_number, usage = usage });
+    table.insert(storage.portal, { unit_number = car.unit_number, usage = usage });
     return car.unit_number
 end
 
@@ -179,10 +179,10 @@ end
 
 function AssignedTeleportDest( usage, playerName )
     local surface = game.surfaces[GAME_SURFACE_NAME];
-    local spawnSeq = global.playerSpawns[playerName].seq;
-    local spawn = global.allSpawns[spawnSeq];
+    local spawnSeq = storage.playerSpawns[playerName].seq;
+    local spawn = storage.allSpawns[spawnSeq];
     if usage == "silo" then
-        return FindTeleportByID( surface, global.siloTeleportID)
+        return FindTeleportByID( surface, storage.siloTeleportID)
     end
     if usage == "spawn" then
         return FindTeleportByID( surface, spawn.spawnTeleportID)
@@ -217,7 +217,7 @@ function TeleportPlayer( player )
     if car ~= nil then
         local dest = nil
         local isPortal = false;
-        for _,portal in pairs(global.portal) do
+        for _,portal in pairs(storage.portal) do
             if car.unit_number == portal.unit_number then
                 isPortal = true;
                 local teleportDisabled = (player.online_time < MIN_ONLINE_TIME);
@@ -225,7 +225,7 @@ function TeleportPlayer( player )
                 if teleportDisabled then
                     -- teleport from silo back to player spawn.
                     player.print("teleport warming up, time remaining " .. formattime(MIN_ONLINE_TIME-player.online_time).. ".");
-                    -- dest = global.playerSpawns[player.name];
+                    -- dest = storage.playerSpawns[player.name];
                     break
                 else    
                     -- generic teleport
@@ -298,7 +298,7 @@ function ShowSpawns(player, t)
 end
 
 function ShowPlayerSpawns(player)
-  ShowSpawns( player, global.playerSpawns );
+  ShowSpawns( player, storage.playerSpawns );
 end
 
 

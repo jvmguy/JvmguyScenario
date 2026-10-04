@@ -68,20 +68,23 @@ sharedSpawns = require("lib/shared_spawns");
 
 wipespawn = require("lib/jvm-wipespawn");
 
-global.init = ""
-global.debug = {}
-function global.log(msg)
-    table.insert(global.debug, msg);
+storage.init = ""
+if storage.debug == nil then
+    storage.debug = {}
 end
 
-function global.dump()
-    for _,val in pairs(global.debug) do
+function jvmDebugLog(msg)
+    table.insert(storage.debug, msg);
+end
+
+function jvmDebugDump()
+    for _,val in pairs(storage.debug) do
         game.print(val)
     end
 end
 
-function global.clear()
-    global.debug = {}
+function jvmDebugClear()
+    storage.debug = {}
 end
 
 jvm = {}
@@ -101,24 +104,24 @@ function RocketLaunchEvent(event)
         return
     end
 
-    if not global.satellite_sent then
-        global.satellite_sent = {}
+    if not storage.satellite_sent then
+        storage.satellite_sent = {}
     end
 
-    if global.satellite_sent[force.name] then
-        global.satellite_sent[force.name] = global.satellite_sent[force.name] + 1
+    if storage.satellite_sent[force.name] then
+        storage.satellite_sent[force.name] = storage.satellite_sent[force.name] + 1
     else
         game.set_game_state{game_finished=true, player_won=true, can_continue=true}
-        global.satellite_sent[force.name] = 1
+        storage.satellite_sent[force.name] = 1
     end
 
     for index, player in pairs(force.players) do
         if player.gui.left.rocket_score then
-            player.gui.left.rocket_score.rocket_count.caption = tostring(global.satellite_sent[force.name])
+            player.gui.left.rocket_score.rocket_count.caption = tostring(storage.satellite_sent[force.name])
         else
             local frame = player.gui.left.add{name = "rocket_score", type = "frame", direction = "horizontal", caption="Score"}
             frame.add{name="rocket_count_label", type = "label", caption={"", "Satellites launched", ":"}}
-            frame.add{name="rocket_count", type = "label", caption=tostring(global.satellite_sent[force.name])}
+            frame.add{name="rocket_count", type = "label", caption=tostring(storage.satellite_sent[force.name])}
         end
     end
 end
@@ -168,7 +171,7 @@ Event.register(-1, jvm.on_init)
 ----------------------------------------
 function jvm.on_chunk_generated(event)
 
-    global.customChunk = false;
+    storage.customChunk = false;
     local shouldGenerateResources = true
 
     if scenario.config.wipespawn.enabled then
@@ -183,7 +186,7 @@ function jvm.on_chunk_generated(event)
         toxicJungle.ChunkGenerated(event);
     end
 
-    if not global.customChunk then
+    if not storage.customChunk then
         if terrainGenerator ~= nil then
             terrainGenerator.ChunkGenerated(event);
         end
@@ -334,20 +337,20 @@ end
 Event.register(defines.events.on_robot_built_entity, jvm.on_robot_built_entity)
 
 -- debug code from Mylon to detect possible causes for desync
---Time for the debug code.  If any (not global.) globals are written to at this point, an error will be thrown.
---eg, x = 2 will throw an error because it's not global.x or local x
+--Time for the debug code.  If any (not storage.) globals are written to at this point, an error will be thrown.
+--eg, x = 2 will throw an error because it's not storage.x or local x
 if false then
     setmetatable(_G, {
          __newindex = function(_, n, v)
              logInfo("", "Attempt to write to undeclared var " .. n)
              logInfo("", debug.traceback());
-             global[n] = v;
+             storage[n] = v;
          end,
          __index = function(_, n)
              game.print("Attempt to read undeclared var " .. n)
              logInfo("", "Attempt to read undeclared var " .. n)
              logInfo("", debug.traceback());
-            return global[n];
+            return storage[n];
          end
      })
 end

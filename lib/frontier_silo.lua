@@ -9,7 +9,7 @@ local M = {}
 function RocketSiloContains(chunkArea)
     -- center of the chunk
     local cpos = { x=chunkArea.left_top.x+16, y=chunkArea.left_top.y+16 }
-    return DistanceFromPoint( cpos, global.siloPosition) < 95;
+    return DistanceFromPoint( cpos, storage.siloPosition) < 95;
 end
 
 local function ChunkContains( chunk, pt )
@@ -20,10 +20,10 @@ end
 
 -- Create a rocket silo
 local function CreateRocketSilo(surface, chunkArea)
-    if CheckIfInArea(global.siloPosition, chunkArea) then
+    if CheckIfInArea(storage.siloPosition, chunkArea) then
         
         -- Delete any entities beneat the silo?
-        for _, entity in pairs(surface.find_entities_filtered{area = {{global.siloPosition.x-50, global.siloPosition.y-50},{global.siloPosition.x+50, global.siloPosition.y+50}}}) do
+        for _, entity in pairs(surface.find_entities_filtered{area = {{storage.siloPosition.x-50, storage.siloPosition.y-50},{storage.siloPosition.x+50, storage.siloPosition.y+50}}}) do
             entity.destroy()
         end
 
@@ -32,7 +32,7 @@ local function CreateRocketSilo(surface, chunkArea)
         local i = 1
         for dx = -20,20 do
             for dy = -20,20 do
-                local position = { x=global.siloPosition.x+dx, y=global.siloPosition.y+dy }
+                local position = { x=storage.siloPosition.x+dx, y=storage.siloPosition.y+dy }
                 if ChunkContains( chunkArea, position) then
                     tiles[i] = {name = "grass-1", position = position}
                     i=i+1
@@ -44,7 +44,7 @@ local function CreateRocketSilo(surface, chunkArea)
         i = 1
         for dx = -20,20 do
             for dy = -20,20 do
-                local position = { x=global.siloPosition.x+dx, y=global.siloPosition.y+dy }
+                local position = { x=storage.siloPosition.x+dx, y=storage.siloPosition.y+dy }
                 if ChunkContains( chunkArea, position) then
                     tiles[i] = {name = "concrete", position = position}
                     i=i+1
@@ -56,19 +56,19 @@ local function CreateRocketSilo(surface, chunkArea)
 
         if scenario.config.silo.prebuildSilo then
             -- Create silo and assign to main force
-            local silo = surface.create_entity{name = "rocket-silo", position = {global.siloPosition.x+0.5-8, global.siloPosition.y-8}, force = MAIN_FORCE}
+            local silo = surface.create_entity{name = "rocket-silo", position = {storage.siloPosition.x+0.5-8, storage.siloPosition.y-8}, force = MAIN_FORCE}
             silo.destructible = false
             silo.minable = false
     
-            local silo = surface.create_entity{name = "rocket-silo", position = {global.siloPosition.x+0.5+8, global.siloPosition.y-8}, force = MAIN_FORCE}
+            local silo = surface.create_entity{name = "rocket-silo", position = {storage.siloPosition.x+0.5+8, storage.siloPosition.y-8}, force = MAIN_FORCE}
             silo.destructible = false
             silo.minable = false
     
-            local silo = surface.create_entity{name = "rocket-silo", position = {global.siloPosition.x+0.5-8, global.siloPosition.y+8}, force = MAIN_FORCE}
+            local silo = surface.create_entity{name = "rocket-silo", position = {storage.siloPosition.x+0.5-8, storage.siloPosition.y+8}, force = MAIN_FORCE}
             silo.destructible = false
             silo.minable = false
     
-            local silo = surface.create_entity{name = "rocket-silo", position = {global.siloPosition.x+0.5+8, global.siloPosition.y+8}, force = MAIN_FORCE}
+            local silo = surface.create_entity{name = "rocket-silo", position = {storage.siloPosition.x+0.5+8, storage.siloPosition.y+8}, force = MAIN_FORCE}
             silo.destructible = false
             silo.minable = false
         end
@@ -77,144 +77,144 @@ local function CreateRocketSilo(surface, chunkArea)
             -- Add Beacons
             -- x = right, left; y = up, down
             -- top 1 left 1
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x-8, global.siloPosition.y-9}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x-8, storage.siloPosition.y-9}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- top 2
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x-5, global.siloPosition.y-9}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x-5, storage.siloPosition.y-9}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- top 3
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x-2, global.siloPosition.y-9}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x-2, storage.siloPosition.y-9}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- top 4
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x+2, global.siloPosition.y-9}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x+2, storage.siloPosition.y-9}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- top 5
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x+5, global.siloPosition.y-9}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x+5, storage.siloPosition.y-9}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- top 6 right 1
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x+8, global.siloPosition.y-9}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x+8, storage.siloPosition.y-9}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- left 2
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x-6, global.siloPosition.y-6}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x-6, storage.siloPosition.y-6}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- left 3
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x-6, global.siloPosition.y-3}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x-6, storage.siloPosition.y-3}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- left 4
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x-6, global.siloPosition.y}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x-6, storage.siloPosition.y}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- left 5
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x-6, global.siloPosition.y+3}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x-6, storage.siloPosition.y+3}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- left 6 bottom 1
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x-8, global.siloPosition.y+6}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x-8, storage.siloPosition.y+6}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- left 7 bottom 2
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x-5, global.siloPosition.y+6}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x-5, storage.siloPosition.y+6}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- right 2
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x+6, global.siloPosition.y-6}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x+6, storage.siloPosition.y-6}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- right 3
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x+6, global.siloPosition.y-3}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x+6, storage.siloPosition.y-3}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- right 4
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x+6, global.siloPosition.y}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x+6, storage.siloPosition.y}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- right 5
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x+6, global.siloPosition.y+3}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x+6, storage.siloPosition.y+3}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- right 6 bottom 3
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x+5, global.siloPosition.y+6}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x+5, storage.siloPosition.y+6}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- right 7 bottom 4
-            local beacon = surface.create_entity{name = "beacon", position = {global.siloPosition.x+8, global.siloPosition.y+6}, force = MAIN_FORCE}
+            local beacon = surface.create_entity{name = "beacon", position = {storage.siloPosition.x+8, storage.siloPosition.y+6}, force = MAIN_FORCE}
             beacon.destructible = false
             beacon.minable = false
             -- substations
             -- top left
-            local substation = surface.create_entity{name = "substation", position = {global.siloPosition.x-8, global.siloPosition.y-6}, force = MAIN_FORCE}
+            local substation = surface.create_entity{name = "substation", position = {storage.siloPosition.x-8, storage.siloPosition.y-6}, force = MAIN_FORCE}
             substation.destructible = false
             substation.minable = false
             -- top right
-            local substation = surface.create_entity{name = "substation", position = {global.siloPosition.x+9, global.siloPosition.y-6}, force = MAIN_FORCE}
+            local substation = surface.create_entity{name = "substation", position = {storage.siloPosition.x+9, storage.siloPosition.y-6}, force = MAIN_FORCE}
             substation.destructible = false
             substation.minable = false
             -- bottom left
-            local substation = surface.create_entity{name = "substation", position = {global.siloPosition.x-8, global.siloPosition.y+4}, force = MAIN_FORCE}
+            local substation = surface.create_entity{name = "substation", position = {storage.siloPosition.x-8, storage.siloPosition.y+4}, force = MAIN_FORCE}
             substation.destructible = false
             substation.minable = false
             -- bottom right
-            local substation = surface.create_entity{name = "substation", position = {global.siloPosition.x+9, global.siloPosition.y+4}, force = MAIN_FORCE}
+            local substation = surface.create_entity{name = "substation", position = {storage.siloPosition.x+9, storage.siloPosition.y+4}, force = MAIN_FORCE}
             substation.destructible = false
             substation.minable = false
 
             -- end adding beacons
 		end
 		if scenario.config.silo.prebuildPower then
-            local radar = surface.create_entity{name = "solar-panel", position = {global.siloPosition.x-46, global.siloPosition.y+3}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "solar-panel", position = {storage.siloPosition.x-46, storage.siloPosition.y+3}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "solar-panel", position = {global.siloPosition.x-46, global.siloPosition.y-3}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "solar-panel", position = {storage.siloPosition.x-46, storage.siloPosition.y-3}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "solar-panel", position = {global.siloPosition.x-43, global.siloPosition.y-6}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "solar-panel", position = {storage.siloPosition.x-43, storage.siloPosition.y-6}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "solar-panel", position = {global.siloPosition.x-40, global.siloPosition.y-6}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "solar-panel", position = {storage.siloPosition.x-40, storage.siloPosition.y-6}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "solar-panel", position = {global.siloPosition.x-37, global.siloPosition.y-6}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "solar-panel", position = {storage.siloPosition.x-37, storage.siloPosition.y-6}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "solar-panel", position = {global.siloPosition.x-37, global.siloPosition.y-3}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "solar-panel", position = {storage.siloPosition.x-37, storage.siloPosition.y-3}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "solar-panel", position = {global.siloPosition.x-37, global.siloPosition.y}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "solar-panel", position = {storage.siloPosition.x-37, storage.siloPosition.y}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "solar-panel", position = {global.siloPosition.x-37, global.siloPosition.y+3}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "solar-panel", position = {storage.siloPosition.x-37, storage.siloPosition.y+3}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "solar-panel", position = {global.siloPosition.x-46, global.siloPosition.y-6}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "solar-panel", position = {storage.siloPosition.x-46, storage.siloPosition.y-6}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "solar-panel", position = {global.siloPosition.x-43, global.siloPosition.y+3}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "solar-panel", position = {storage.siloPosition.x-43, storage.siloPosition.y+3}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "solar-panel", position = {global.siloPosition.x-40, global.siloPosition.y+3}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "solar-panel", position = {storage.siloPosition.x-40, storage.siloPosition.y+3}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "radar", position = {global.siloPosition.x-46, global.siloPosition.y}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "radar", position = {storage.siloPosition.x-46, storage.siloPosition.y}, force = MAIN_FORCE}
             radar.destructible = false
-            local substation = surface.create_entity{name = "substation", position = {global.siloPosition.x-41, global.siloPosition.y-1}, force = MAIN_FORCE}
+            local substation = surface.create_entity{name = "substation", position = {storage.siloPosition.x-41, storage.siloPosition.y-1}, force = MAIN_FORCE}
             substation.destructible = false
-            local radar = surface.create_entity{name = "accumulator", position = {global.siloPosition.x-43, global.siloPosition.y-1}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "accumulator", position = {storage.siloPosition.x-43, storage.siloPosition.y-1}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "accumulator", position = {global.siloPosition.x-43, global.siloPosition.y-3}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "accumulator", position = {storage.siloPosition.x-43, storage.siloPosition.y-3}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "accumulator", position = {global.siloPosition.x-43, global.siloPosition.y+1}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "accumulator", position = {storage.siloPosition.x-43, storage.siloPosition.y+1}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "accumulator", position = {global.siloPosition.x-41, global.siloPosition.y-3}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "accumulator", position = {storage.siloPosition.x-41, storage.siloPosition.y-3}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "accumulator", position = {global.siloPosition.x-41, global.siloPosition.y+1}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "accumulator", position = {storage.siloPosition.x-41, storage.siloPosition.y+1}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "accumulator", position = {global.siloPosition.x-39, global.siloPosition.y-1}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "accumulator", position = {storage.siloPosition.x-39, storage.siloPosition.y-1}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "accumulator", position = {global.siloPosition.x-39, global.siloPosition.y-3}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "accumulator", position = {storage.siloPosition.x-39, storage.siloPosition.y-3}, force = MAIN_FORCE}
             radar.destructible = false
-            local radar = surface.create_entity{name = "accumulator", position = {global.siloPosition.x-39, global.siloPosition.y+1}, force = MAIN_FORCE}
+            local radar = surface.create_entity{name = "accumulator", position = {storage.siloPosition.x-39, storage.siloPosition.y+1}, force = MAIN_FORCE}
             radar.destructible = false
 		end
         
         if scenario.config.teleporter.siloTeleportEnabled then
-            global.siloTeleportID = CreateTeleporter(surface, scenario.config.teleporter.siloPosition, "spawn")
+            storage.siloTeleportID = CreateTeleporter(surface, scenario.config.teleporter.siloPosition, "spawn")
         end 
     end
 end
@@ -241,7 +241,7 @@ function BuildSiloAttempt(event)
     local epos = entity.position
 
 --    from Oarc's code to support multiple silos
---    for k,v in pairs(global.siloPosition) do
+--    for k,v in pairs(storage.siloPosition) do
 --        if (getDistance(epos, v) < 5) then
 --            if (entity.name ~= "entity-ghost") then
 --                SendBroadcastMsg("Rocket silo has been built!")
@@ -250,7 +250,7 @@ function BuildSiloAttempt(event)
 --        end
 --    end
 
-    if DistanceFromPoint( epos, global.siloPosition) < scenario.config.silo.buildRadius then
+    if DistanceFromPoint( epos, storage.siloPosition) < scenario.config.silo.buildRadius then
         if (entity.name ~= "entity-ghost") then
             SendBroadcastMsg("Rocket silo has been built!")
         end
@@ -283,11 +283,11 @@ function GenerateRocketSiloChunk(event)
     local chunkArea = event.area
 
     local safeArea = {left_top=
-                        {x=global.siloPosition.x-150,
-                         y=global.siloPosition.y-150},
+                        {x=storage.siloPosition.x-150,
+                         y=storage.siloPosition.y-150},
                       right_bottom=
-                        {x=global.siloPosition.x+150,
-                         y=global.siloPosition.y+150}}
+                        {x=storage.siloPosition.x+150,
+                         y=storage.siloPosition.y+150}}
                              
 
     -- Clear enemies directly next to the rocket
@@ -297,7 +297,7 @@ function GenerateRocketSiloChunk(event)
         end
 
         -- Create rocket silo
-        CreateCropCircle(surface, global.siloPosition, chunkArea, 70)
+        CreateCropCircle(surface, storage.siloPosition, chunkArea, 70)
         
         CreateRocketSilo(surface, chunkArea)
     end
@@ -305,15 +305,15 @@ end
 
 function ChartRocketSiloArea(force)
     if scenario.config.silo.chartSiloArea then
-        force.chart(game.surfaces[GAME_SURFACE_NAME], {{global.siloPosition.x-(CHUNK_SIZE*2), global.siloPosition.y-(CHUNK_SIZE*2)}, {global.siloPosition.x+(CHUNK_SIZE*2), global.siloPosition.y+(CHUNK_SIZE*2)}})
+        force.chart(game.surfaces[GAME_SURFACE_NAME], {{storage.siloPosition.x-(CHUNK_SIZE*2), storage.siloPosition.y-(CHUNK_SIZE*2)}, {storage.siloPosition.x+(CHUNK_SIZE*2), storage.siloPosition.y+(CHUNK_SIZE*2)}})
     end
 end
 
--- This creates a random silo position, stored to global.siloPosition
+-- This creates a random silo position, stored to storage.siloPosition
 -- It uses the config setting SILO_CHUNK_DISTANCE and spawns the silo somewhere
 -- on a circle edge with radius using that distance.
 function SetRandomSiloPosition()
-    if (global.siloPosition == nil) then
+    if (storage.siloPosition == nil) then
         -- Get an X,Y on a circle far away.
         local distX = math.random(0,SILO_CHUNK_DISTANCE_X)
         local distY = RandomNegPos() * math.floor(math.sqrt(SILO_CHUNK_DISTANCE_X^2 - distX^2))
@@ -322,14 +322,14 @@ function SetRandomSiloPosition()
         -- Set those values.
         local siloX = distX*CHUNK_SIZE + CHUNK_SIZE/2
         local siloY = distY*CHUNK_SIZE + CHUNK_SIZE/2
-        global.siloPosition = {x = siloX, y = siloY}
+        storage.siloPosition = {x = siloX, y = siloY}
     end
 end
 
--- Sets the global.siloPosition var to the set in the config file
+-- Sets the storage.siloPosition var to the set in the config file
 function SetFixedSiloPosition()
-    if (global.siloPosition == nil) then
-        global.siloPosition = scenario.config.silo.position
+    if (storage.siloPosition == nil) then
+        storage.siloPosition = scenario.config.silo.position
     end
 end
 

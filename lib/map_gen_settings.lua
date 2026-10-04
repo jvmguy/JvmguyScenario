@@ -14,7 +14,7 @@
     Water size and frequency is not denoted as such. Instead water size = water and water frequency = terrain_segmentation
 ]]
 
-global.MapGenSettings = {
+storage.MapGenSettings = {
     -- the default table is included as a reference but also to give the option of overwriting all user settings
     default = {
         autoplace_controls = {

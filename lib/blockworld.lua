@@ -23,7 +23,7 @@ Event.register(defines.events.on_chunk_generated, function(event)
       y=chunkArea.left_top.y+(CHUNK_SIZE/2)}
     
     local inSpawn = false;
-    for name,spawnPos in pairs(global.playerSpawns) do
+    for name,spawnPos in pairs(storage.playerSpawns) do
 
         local landArea = {left_top=
                             {x=spawnPos.x-ENFORCE_LAND_AREA_TILE_DIST,
