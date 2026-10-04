@@ -6,7 +6,8 @@
 commands.add_command("decimate", "thin out the biters", function(command)
     local player = game.players[command.player_index];
     if player ~= nil and player.admin then
-        local evo =  game.forces['enemy'].evolution_factor
+        local enemy_force = game.forces['enemy']
+        local evo = enemy_force and enemy_force.evolution_factor or 0
         local kk = tonumber(command.parameter)
         local high = 16000; 
         local wide = 128; 
@@ -21,6 +22,8 @@ commands.add_command("decimate", "thin out the biters", function(command)
                 entity.die() 
             end 
         end
-        game.forces['enemy'].evolution_factor = evo
+        if enemy_force and enemy_force.evolution_factor ~= nil then
+            enemy_force.evolution_factor = evo
+        end
     end
 end)
