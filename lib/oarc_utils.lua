@@ -444,7 +444,20 @@ function CreateCropCircle(surface, centerPos, chunkArea, tileRadius)
 
             -- Fill in all unexpected water in a circle
             if (distVar < tileRadSqr) then
-                if (surface.get_tile(i,j).collides_with("water-tile") or ENABLE_SPAWN_FORCE_GRASS) then
+                local tile = surface.get_tile(i,j)
+                local is_water = false
+                if tile and tile.collides_with then
+                    if tile.collides_with("water-tile") or tile.collides_with("water") then
+                        is_water = true
+                    end
+                end
+                if tile and not is_water then
+                    local tile_name = tile.name or ""
+                    if tile_name:find("water") or tile_name == "deepwater" or tile_name == "water" or tile_name == "water-green" or tile_name == "deepwater-green" then
+                        is_water = true
+                    end
+                end
+                if (is_water or ENABLE_SPAWN_FORCE_GRASS) then
                     table.insert(dirtTiles, {name = "grass-1", position ={i,j}})
                 end
             end
