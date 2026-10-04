@@ -467,10 +467,18 @@ end
 
 -- Adjust alien params
 function ConfigureAlienStartingParams()
-    game.map_settings.enemy_evolution.time_factor=0
-    game.map_settings.enemy_evolution.destroy_factor = game.map_settings.enemy_evolution.destroy_factor / ENEMY_DESTROY_FACTOR_DIVISOR
-    game.map_settings.enemy_evolution.pollution_factor = game.map_settings.enemy_evolution.pollution_factor / ENEMY_POLLUTION_FACTOR_DIVISOR
-    game.map_settings.enemy_expansion.enabled = ENEMY_EXPANSION
+    if game.map_settings and game.map_settings.enemy_evolution then
+        game.map_settings.enemy_evolution.time_factor = 0
+        if game.map_settings.enemy_evolution.destroy_factor ~= nil and ENEMY_DESTROY_FACTOR_DIVISOR ~= nil then
+            game.map_settings.enemy_evolution.destroy_factor = game.map_settings.enemy_evolution.destroy_factor / ENEMY_DESTROY_FACTOR_DIVISOR
+        end
+        if game.map_settings.enemy_evolution.pollution_factor ~= nil and ENEMY_POLLUTION_FACTOR_DIVISOR ~= nil then
+            game.map_settings.enemy_evolution.pollution_factor = game.map_settings.enemy_evolution.pollution_factor / ENEMY_POLLUTION_FACTOR_DIVISOR
+        end
+    end
+    if game.map_settings and game.map_settings.enemy_expansion then
+        game.map_settings.enemy_expansion.enabled = ENEMY_EXPANSION
+    end
 end
 
 function GivePlayerBonuses(player)
