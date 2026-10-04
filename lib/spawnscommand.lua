@@ -6,10 +6,20 @@ local function sname(n)
     if n then return n; else return "none"; end
 end
 local function doprint(msg)
-    if game.player then
+    if game and game.player then
         game.player.print(msg);
     else
-        game.write_file("log.txt", msg .. "\n" , true, 0);
+        local write_fn = nil
+        if game and game.write_file then
+            write_fn = game.write_file
+        elseif script and script.write_file then
+            write_fn = script.write_file
+        elseif helpers and helpers.write_file then
+            write_fn = helpers.write_file
+        end
+        if write_fn then
+            pcall(function() write_fn("log.txt", msg .. "\n" , true, 0) end)
+        end
     end
 end
 
