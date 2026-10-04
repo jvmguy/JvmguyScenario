@@ -466,11 +466,13 @@ function M.ConfigureGameSurface()
                 enemy_force.set_evolution_factor(config.startingEvolution, game.surfaces[GAME_SURFACE_NAME])
             elseif game.map_settings and game.map_settings.enemy_evolution then
                 game.map_settings.enemy_evolution.factor = config.startingEvolution
-                game.map_settings.enemy_evolution.time_factor = 0
+                if enemy_force.set_evolution_factor_by_time then
+                    enemy_force.set_evolution_factor_by_time(0, game.surfaces[GAME_SURFACE_NAME])
+                end
             end
         else
             if game.map_settings and game.map_settings.enemy_evolution then
-                pcall(function() game.map_settings.enemy_evolution.factor = config.startingEvolution end)
+                game.map_settings.enemy_evolution.factor = config.startingEvolution
             end
         end
     end
