@@ -350,8 +350,10 @@ end
 -- Anti-griefing Stuff
 --------------------------------------------------------------------------------
 function AntiGriefing(force)
-    force.zoom_to_world_deconstruction_planner_enabled=false
-    force.friendly_fire=false
+    if force.zoom_to_world_deconstruction_planner_enabled ~= nil then
+        force.zoom_to_world_deconstruction_planner_enabled = false
+    end
+    force.friendly_fire = false
 end
 
 function ApplyForceBonuses(force)
