@@ -258,7 +258,10 @@ function M.ConfigureGameSurface()
         surface.freeze_daytime = true
     end 
     if config.startingEvolution ~= nil then
-        game.forces['enemy'].evolution_factor = config.startingEvolution;
+        local enemy_force = game.forces['enemy']
+        if enemy_force then
+            enemy_force.evolution_factor = config.startingEvolution
+        end
     end 
 end
 

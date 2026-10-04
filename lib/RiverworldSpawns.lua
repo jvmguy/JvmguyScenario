@@ -460,7 +460,10 @@ end
 function M.ConfigureGameSurface()
     local config = M.GetConfig()
     if config.startingEvolution ~= nil then
-        game.forces['enemy'].evolution_factor = config.startingEvolution;
+        local enemy_force = game.forces['enemy']
+        if enemy_force then
+            enemy_force.evolution_factor = config.startingEvolution
+        end
     end
     if config.freezeTime ~= nil then
         local surface = game.surfaces[GAME_SURFACE_NAME];
