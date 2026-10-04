@@ -461,8 +461,12 @@ function M.ConfigureGameSurface()
     local config = M.GetConfig()
     if config.startingEvolution ~= nil then
         local enemy_force = game.forces['enemy']
-        if enemy_force then
+        if enemy_force and enemy_force.evolution_factor ~= nil then
             enemy_force.evolution_factor = config.startingEvolution
+        else
+            if game.map_settings and game.map_settings.enemy_evolution then
+                game.map_settings.enemy_evolution.factor = config.startingEvolution
+            end
         end
     end
     if config.freezeTime ~= nil then
