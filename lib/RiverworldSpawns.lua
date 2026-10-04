@@ -461,11 +461,17 @@ function M.ConfigureGameSurface()
     local config = M.GetConfig()
     if config.startingEvolution ~= nil then
         local enemy_force = game.forces['enemy']
-        if enemy_force and enemy_force.evolution_factor ~= nil then
-            enemy_force.evolution_factor = config.startingEvolution
+        if enemy_force then
+            local has_evo = pcall(function() local _ = enemy_force.evolution_factor end)
+            if has_evo then
+                pcall(function() enemy_force.evolution_factor = config.startingEvolution end)
+            elseif game.map_settings and game.map_settings.enemy_evolution then
+                pcall(function() game.map_settings.enemy_evolution.factor = config.startingEvolution end)
+                pcall(function() game.map_settings.enemy_evolution.time_factor = 0 end)
+            end
         else
             if game.map_settings and game.map_settings.enemy_evolution then
-                game.map_settings.enemy_evolution.factor = config.startingEvolution
+                pcall(function() game.map_settings.enemy_evolution.factor = config.startingEvolution end)
             end
         end
     end
