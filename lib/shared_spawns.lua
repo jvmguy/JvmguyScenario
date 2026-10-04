@@ -76,7 +76,7 @@ function M.createNewSharedSpawn(player)
     if sharedSpawn == nil then
         sharedSpawn = {openAccess=true,
                                     position={x=playerSpawn.x,y=playerSpawn.y},
-                                    surfaceName=playerSpawn.surfaceName,
+                                    surfaceName=playerSpawn.surface,
                                     seq=playerSpawn.seq,
                                     players={ player.name } }
         global.sharedSpawnCount = global.sharedSpawnCount + 1;
@@ -85,7 +85,7 @@ function M.createNewSharedSpawn(player)
         if global.allSpawns[playerSpawn.seq] ~= nil then
             global.allSpawns[playerSpawn.seq].sharedKey = key;
         end
-        logInfo("Create " .. key .. "for player " .. player.name )    
+        logInfo(player.name, "Created " .. key .. " for player " .. player.name )    
     end
     return sharedSpawn;                                   
 end

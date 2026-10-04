@@ -6,16 +6,13 @@
 commands.add_command("decimate", "thin out the biters", function(command)
     local player = game.players[command.player_index];
     if player ~= nil and player.admin then
-        local enemy_force = game.forces['enemy']
-        local evo = 0
-        if enemy_force then
-            if enemy_force.get_evolution_factor then
-                evo = enemy_force.get_evolution_factor(player.surface)
-            else
-                evo = 0
-            end
-        end
         local kk = tonumber(command.parameter)
+        if kk == nil then
+            player.print("usage: /decimate <n>")
+            return
+        end
+        local enemy_force = game.forces['enemy']
+        local evo = enemy_force.get_evolution_factor(player.surface)
         local high = 16000; 
         local wide = 128; 
         local pos = { x=kk * 2 * wide, y=0 }  
@@ -29,8 +26,6 @@ commands.add_command("decimate", "thin out the biters", function(command)
                 entity.die() 
             end 
         end
-        if enemy_force and enemy_force.set_evolution_factor then
-            enemy_force.set_evolution_factor(evo, player.surface)
-        end
+        enemy_force.set_evolution_factor(evo, player.surface)
     end
 end)

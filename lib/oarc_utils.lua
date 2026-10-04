@@ -145,7 +145,8 @@ function GivePlayerStarterItems(player)
     for _,item in pairs(scenario.config.startKit) do
         player.insert(item);
         if item.equipment ~= nil then
-            local p_armor = player.get_inventory(5)[1].grid --defines.inventory.character_armor = 5?
+            local armor_stack = player.get_inventory(defines.inventory.character_armor)[1]
+            local p_armor = armor_stack.valid_for_read and armor_stack.grid or nil
             if p_armor ~= nil then
                 for _,equip in pairs(item.equipment) do
                     local count = equip.count
@@ -381,6 +382,7 @@ end
 function DropGravestoneChests(player)
 
     local grave
+    local grave_inv
     local count = 0
 
     -- Use "game.player.cursorstack" to get items in player's hand.

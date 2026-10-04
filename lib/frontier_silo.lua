@@ -315,8 +315,8 @@ end
 function SetRandomSiloPosition()
     if (global.siloPosition == nil) then
         -- Get an X,Y on a circle far away.
-        distX = math.random(0,SILO_CHUNK_DISTANCE_X)
-        distY = RandomNegPos() * math.floor(math.sqrt(SILO_CHUNK_DISTANCE_X^2 - distX^2))
+        local distX = math.random(0,SILO_CHUNK_DISTANCE_X)
+        local distY = RandomNegPos() * math.floor(math.sqrt(SILO_CHUNK_DISTANCE_X^2 - distX^2))
         distX = RandomNegPos() * distX
 
         -- Set those values.

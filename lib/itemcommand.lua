@@ -1,6 +1,9 @@
 commands.add_command("item", "<item-name> <count>", function(command)
     local player = game.players[command.player_index]
-    if player ~= nil and player.admin then
+    if player == nil then
+      return
+    end
+    if player.admin then
       local p = {}
       for i in string.gmatch(command.parameter or "nil", "%S+") do
         table.insert(p, i)
@@ -11,13 +14,11 @@ commands.add_command("item", "<item-name> <count>", function(command)
         local name = p[1]
         local count = tonumber(p[2])
         if count then
-          local func,err = pcall(player.insert, {name=name, count=count})
-            if func then
-              local item = p[1]
-              local icount = p[2]
-              player.print(item .. "(" .. icount .. ")" .. " added to inventory.")
+          local ok, err = pcall(function() player.insert({name=name, count=count}) end)
+            if ok then
+              player.print(name .. "(" .. count .. ")" .. " added to inventory.")
             else
-              player.print("Invalid Parameters: " .. err)
+              player.print("Invalid Parameters: " .. tostring(err))
             end
         else
           player.print("Invalid Parameters")

@@ -96,8 +96,10 @@ function M.remove(heap, item)
     	    heap.contents[index].index = index
     	end
     	heap.count = heap.count - 1
+    	heap.contents[heap.count] = nil
     	if heap.count>index then
 		  siftdown(heap, index)
+		  siftup(heap, index)
     	end
     -- check(heap)
     end

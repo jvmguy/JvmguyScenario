@@ -115,7 +115,7 @@ function CreateCropOctagon(surface, centerPos, chunkArea, landRadius, treeWidth,
         for _,tile in pairs(shapeTiles) do
             table.insert(waterTiles, {name = "water", position ={tile.x,tile.y}})
         end
-        setTiles(surface, waterTiles, true);
+        SetTiles(surface, waterTiles, true);
     end
     RemoveResources(surface, centerPos, chunkArea, landRadius+moatWidth)
     RemoveCliffs(surface, centerPos, chunkArea, landRadius+moatWidth)
@@ -154,7 +154,7 @@ function CreateWaterStrip(surface, spawnPos, width, height)
         end
     end
     -- DebugPrint("Setting water tiles in this chunk! " .. chunkArea.left_top.x .. "," .. chunkArea.left_top.y)
-    setTiles(surface, waterTiles, true);
+    SetTiles(surface, waterTiles, true);
 end
 
 function CreateTeleporter(surface, teleporterPosition, usage)
@@ -410,13 +410,7 @@ function EraseArea(position, chunkDist)
                             {x=position.x+chunkDist*CHUNK_SIZE,
                              y=position.y+chunkDist*CHUNK_SIZE}}
     for chunk in surface.get_chunks() do
-        local chunkArea = {left_top=
-                            {x=chunk.x*CHUNK_SIZE,
-                             y=chunk.y*CHUNK_SIZE },
-                        right_bottom=
-                            {x=chunk.x*CHUNK_SIZE + CHUNK_SIZE,
-                             y=chunk.y*CHUNK_SIZE + CHUNK_SIZE }}
-        if CheckIfInChunk(chunkArea,eraseArea) then
+        if CheckIfInChunk(chunk.x*CHUNK_SIZE, chunk.y*CHUNK_SIZE, eraseArea) then
             surface.delete_chunk(chunk);
         end
     end
