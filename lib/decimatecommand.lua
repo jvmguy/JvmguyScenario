@@ -10,8 +10,7 @@ commands.add_command("decimate", "thin out the biters", function(command)
         local evo = 0
         if enemy_force then
             if enemy_force.get_evolution_factor then
-                local success, val = pcall(function() return enemy_force.get_evolution_factor(player.surface) end)
-                if success then evo = val end
+                evo = enemy_force.get_evolution_factor(player.surface)
             else
                 evo = 0
             end
@@ -31,7 +30,7 @@ commands.add_command("decimate", "thin out the biters", function(command)
             end 
         end
         if enemy_force and enemy_force.set_evolution_factor then
-            pcall(function() enemy_force.set_evolution_factor(evo, player.surface) end)
+            enemy_force.set_evolution_factor(evo, player.surface)
         end
     end
 end)
