@@ -51,7 +51,7 @@ scenario.config.welcomeMessages = {
     "Discord chat https://discord.gg/q6gfYa9",
     "",
     "Good Luck!",
-    
+
     "Oarc contact: SteamID:Oarc | Twitter:@_Oarc_ | oarcinae@gmail.com",
     "jvmguy contact: SteamID:jvmguy | Discord:@jvmguy | jvmguy@gmail.com",
 }
@@ -125,7 +125,7 @@ scenario.config.silo = {
     frontierSilo = true,        --
     chartSiloArea = true,
     handleLaunch = true,
-    randomSiloPostion = false,    
+    randomSiloPostion = false,
     disableSiloRecipe = false,  -- if true, don't allow silos to be manufactured
     restrictSiloBuild = true,   -- if true, only allow silos to be placed in specific areas
     prebuildSilo = false,
@@ -169,7 +169,7 @@ scenario.config.startKitMedium = {
 		{name = "firearm-magazine", count=100},
 --		{name = "landfill", count=200}
 
-        
+
 --        {name = "electric-mining-drill", count = 8},
 --        {name = "small-electric-pole", count = 50},
 --        {name = "transport-belt", count=400},
@@ -204,7 +204,7 @@ scenario.config.startKitLarge = {
         {name = "firearm-magazine", count=100},
 --      {name = "landfill", count=200}
 
-        
+
 --        {name = "electric-mining-drill", count = 8},
 --        {name = "small-electric-pole", count = 50},
 --        {name = "transport-belt", count=400},
@@ -221,18 +221,18 @@ scenario.config.teleporter = {
     -- this should not be 0,0 if there is the possibility that the default spawn will be used
     siloPosition = { x=16, y=-8 },
 
-    -- whether there is a teleporter at the silo to take you back    
+    -- whether there is a teleporter at the silo to take you back
     siloTeleportEnabled = true,
     -- where in the silo chunk the teleporter takes you
     -- this should be different than the silo position
     siloTeleportPosition = { x=14, y=-8 },
-    
+
     startItems = {
         {name= "coal", count=50},
 --        {name= "stone-furnace", count=2},
 --        {name= "burner-mining-drill", count=2},
         {name= "landfill", count=50},
-        
+
 --        {name = "offshore-pump", count = 1},
 --        {name = "boiler", count = 1},
 --        {name = "steam-engine", count = 1},
@@ -299,20 +299,20 @@ FAR_MAX_DIST = 200 --125
 scenario.config.toxicJungle = {
     enabled = false,
     tree_chance = 0.2
-}    
+}
 
 scenario.config.noResources = {
 --        { shape="rect", name="steel-chest", x=42,   y=-24, height=2, width=2, contents = { {name = "landfill", count=4800 } },  },
         { shape="rect", name="steel-chest", x=42,   y=-18, height=2, width=2, contents = { {name = "iron-plate", count=4800 } },  },
         { shape="rect", name="steel-chest", x=42,   y=-12, height=2, width=2, contents = { {name = "copper-plate", count=4800 } },  },
-        { shape="rect", name="steel-chest", x=42,   y=-8,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=42,   y=-8,  height=1, width=1, contents = {
             {name = "coal", count=1000 },
             {name = "stone", count=1000 },
             {name = "steel-plate", count=400 },
 --            {name = "uranium-235", count=100 },
 --            {name = "uranium-238", count=500 },
          }  },
-        { shape="rect", name="steel-chest", x=42,   y=0,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=42,   y=0,  height=1, width=1, contents = {
             -- we can simulate no-hand-crafting by making hand crafting really slow, and providing an asm2.
             {name = "offshore-pump", count = 1},
             {name = "boiler", count = 10},
@@ -323,21 +323,21 @@ scenario.config.noResources = {
             {name = "inserter", count=20},
             {name = "assembling-machine-1", count=10},
         },  },
-    
+
 }
 
 scenario.config.vanillaResources = {
 --        { shape="rect", name="steel-chest", x=42,   y=-24, height=2, width=2, contents = { {name = "landfill", count=4800 } },  },
         { shape="rect", name="steel-chest", x=42,   y=-18, height=2, width=2, contents = { {name = "iron-plate", count=1000 } },  },
         { shape="rect", name="steel-chest", x=42,   y=-12, height=2, width=2, contents = { {name = "copper-plate", count=1000 } },  },
-        { shape="rect", name="steel-chest", x=42,   y=-8,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=42,   y=-8,  height=1, width=1, contents = {
             {name = "coal", count=100 },
             {name = "stone", count=100 },
             {name = "steel-plate", count=100 },
 --            {name = "uranium-235", count=100 },
 --            {name = "uranium-238", count=500 },
          }  },
-        { shape="rect", name="steel-chest", x=42,   y=0,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=42,   y=0,  height=1, width=1, contents = {
             -- we can simulate no-hand-crafting by making hand crafting really slow, and providing an asm2.
             {name = "offshore-pump", count = 1},
             {name = "boiler", count = 1},
@@ -350,13 +350,13 @@ scenario.config.vanillaResources = {
 --            {name = "inserter", count=20},
 --            {name = "assembling-machine-1", count=10},
         },  },
-    
+
         { shape="rect", type="coal",         x=32,  y=-41, height=14, width=30,  amount=3000,  },
         { shape="rect", type="stone",        x=32,  y=-24, height=14, width=30,  amount=1000,  },
         -- { shape="rect", type="uranium-ore",  x=27, y=-24, height=14, width=12,  amount=1800,  },
         { shape="rect", type="copper-ore",   x=32,  y=-7,  height=21, width=30,  amount=2000,  },
         { shape="rect", type="iron-ore",     x=32,  y =18, height=21, width=30, amount=2000,  },
-        
+
         { shape="rect", type="crude-oil", x=72, y=-6, height=1, amount=200000,  },
         { shape="rect", type="crude-oil", x=72, y= 0, height=1, amount=200000,  },
         { shape="rect", type="crude-oil", x=72, y= 6, height=1, amount=200000,  },
@@ -367,8 +367,8 @@ scenario.config.voidResources = {
 
 scenario.config.angelsResources = {
         { shape="rect", name="infinity-chest", x=44,   y=-52,  height=1, width=1,
-            props = { minable=false, operable=false, destructible=false, force="neutral", 
-                infinity_container_filters = { 
+            props = { minable=false, operable=false, destructible=false, force="neutral",
+                infinity_container_filters = {
                     {index = 1, name = "fast-miniloader", count = 50},
                     {index = 2, name = "fast-filter-miniloader", count = 50},
                     {index = 3, name = "fast-transport-belt", count = 50},
@@ -390,8 +390,8 @@ scenario.config.angelsResources = {
         }, },  },
 
 --        { shape="rect", name="infinity-chest", x=50,   y=-52,  height=1, width=1,
---            props = { minable=false, operable=false, destructible=false, force="neutral", 
---                infinity_container_filters = { 
+--            props = { minable=false, operable=false, destructible=false, force="neutral",
+--                infinity_container_filters = {
 --                    {index = 1, name = "iron-plate", count = 50},
 --                    {index = 2, name = "copper-plate", count = 50},
 --                    {index = 3, name = "tin-plate", count = 50},
@@ -402,7 +402,7 @@ scenario.config.angelsResources = {
         { shape="rect", name="steel-chest", x=42,   y=-50, height=1, width=1, contents = { {name = "landfill", count=4800 } },  },
         { shape="rect", name="steel-chest", x=45,   y=-50, height=2, width=2, contents = { {name = "iron-plate", count=4800 } },  },
         { shape="rect", name="steel-chest", x=48,   y=-50, height=2, width=2, contents = { {name = "copper-plate", count=4800 } },  },
-        { shape="rect", name="steel-chest", x=51,   y=-50,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=51,   y=-50,  height=1, width=1, contents = {
             {name = "coal", count=2000 },
             {name = "stone", count=1000 },
             {name = "wood", count=1000 },
@@ -410,7 +410,7 @@ scenario.config.angelsResources = {
 --            {name = "uranium-235", count=100 },
 --            {name = "uranium-238", count=500 },
          }  },
-        { shape="rect", name="steel-chest", x=36,   y=0,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=36,   y=0,  height=1, width=1, contents = {
             -- we can simulate no-hand-crafting by making hand crafting really slow, and providing an asm2.
             {name = "offshore-pump", count = 1},
             {name = "boiler", count = 10},
@@ -424,7 +424,7 @@ scenario.config.angelsResources = {
             {name = "electric-mining-drill", count=10},
             {name = "filter-inserter", count=4 },
         },  },
-    
+
         { shape="rect", type="coal",            x=32,  y=-47, height=14, width=24,  amount=400000,  },
         { shape="rect", type="angels-ore5",     x=32,  y=-30, height=14, width=24,  amount=400000,  },
         { shape="rect", type="angels-ore6",     x=32,  y=-13,  height=14, width=24,  amount=400000,  },
@@ -432,7 +432,7 @@ scenario.config.angelsResources = {
         { shape="rect", type="angels-ore3",     x=32,  y =28, height=21, width=24,  amount=400000,  },
 --        { shape="rect", type="angels-ore2",     x=70,  y =4, height=21, width=24,  amount=40000,  },
 --        { shape="rect", type="angels-ore4",     x=70,  y =28, height=21, width=24,  amount=40000,  },
-        
+
         { shape="rect", type="angels-natural-gas", x=70, y=-6, height=1, amount=100000,  },
         { shape="rect", type="angels-natural-gas", x=70, y= 0, height=1, amount=100000,  },
         { shape="rect", type="angels-natural-gas", x=70, y= 6, height=1, amount=100000,  },
@@ -442,7 +442,7 @@ scenario.config.krastorioResources = {
         { shape="rect", name="steel-chest", x=42,   y=-50, height=3, width=3, contents = { {name = "landfill", count=9600 } },  },
         { shape="rect", name="steel-chest", x=45,   y=-50, height=2, width=2, contents = { {name = "iron-plate", count=4800 } },  },
         { shape="rect", name="steel-chest", x=48,   y=-50, height=2, width=2, contents = { {name = "copper-plate", count=4800 } },  },
-        { shape="rect", name="steel-chest", x=51,   y=-50,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=51,   y=-50,  height=1, width=1, contents = {
             {name = "coal", count=2000 },
             {name = "stone", count=1000 },
             {name = "wood", count=1000 },
@@ -450,7 +450,7 @@ scenario.config.krastorioResources = {
 --            {name = "uranium-235", count=100 },
 --            {name = "uranium-238", count=500 },
          }  },
-        { shape="rect", name="steel-chest", x=40,   y=-50,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=40,   y=-50,  height=1, width=1, contents = {
             -- we can simulate no-hand-crafting by making hand crafting really slow, and providing an asm2.
             {name = "offshore-pump", count = 1},
             {name = "boiler", count = 10},
@@ -465,7 +465,7 @@ scenario.config.krastorioResources = {
             {name = "dt-fuel", count=20 },
             {name = "electronic-circuit", count=100 },
         },  },
-    
+
         { shape="rect", type="coal",         x=32,  y=-47, height=14, width=36,  amount=40000,  },
         { shape="rect", type="stone",        x=32,  y=-30, height=14, width=24,  amount=40000,  },
 
@@ -475,7 +475,7 @@ scenario.config.krastorioResources = {
 
         { shape="rect", type="rare-metals",     x=32,  y =30, height=12, width=12,  amount=400000,  },
         { shape="rect", type="imersite",     x=34,  y =47, height=1, width=1,  amount=400000,  },
-        
+
         { shape="rect", type="crude-oil", x=72, y=-6, height=1, amount=500000,  },
         { shape="rect", type="crude-oil", x=72, y= 0, height=1, amount=500000,  },
         { shape="rect", type="mineral-water", x=72, y= 6, height=1, amount=500000,  },
@@ -486,7 +486,7 @@ scenario.config.omniResources = {
         { shape="rect", name="steel-chest", x=42,   y=-50, height=1, width=1, contents = { {name = "landfill", count=4800 } },  },
         { shape="rect", name="steel-chest", x=45,   y=-50, height=2, width=2, contents = { {name = "iron-plate", count=4800 } },  },
         { shape="rect", name="steel-chest", x=48,   y=-50, height=2, width=2, contents = { {name = "copper-plate", count=4800 } },  },
-        { shape="rect", name="steel-chest", x=51,   y=-50,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=51,   y=-50,  height=1, width=1, contents = {
             {name = "coal", count=2000 },
             {name = "stone", count=1000 },
             {name = "wood", count=1000 },
@@ -494,7 +494,7 @@ scenario.config.omniResources = {
 --            {name = "uranium-235", count=100 },
 --            {name = "uranium-238", count=500 },
          }  },
-        { shape="rect", name="steel-chest", x=36,   y=0,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=36,   y=0,  height=1, width=1, contents = {
             -- we can simulate no-hand-crafting by making hand crafting really slow, and providing an asm2.
             {name = "offshore-pump", count = 1},
             {name = "boiler", count = 10},
@@ -507,7 +507,7 @@ scenario.config.omniResources = {
             {name = "assembling-machine-3", count=1},
             {name = "electric-mining-drill", count=10},
         },  },
-    
+
 }
 
 scenario.config.seaBlockResources = {
@@ -533,14 +533,14 @@ scenario.config.seaBlockResources = {
 }
 
 scenario.config.industrialRevolutionResources = {
-    
+
         { shape="rect", type="coal",            x=42,  y=-47, height=14, width=24,  amount=5000,  },
         { shape="rect", type="stone",     x=42,  y=-30, height=14, width=24,  amount=5000,  },
         { shape="rect", type="tin-ore",     x=42,  y =4, height=21, width=24,  amount=5000,  },
         { shape="rect", type="copper-ore",     x=42,  y =28, height=21, width=24,  amount=5000,  },
-        
+
         { shape="rect", type="crude-oil", x=80, y= 0, height=1, amount=300000,  },
-        { shape="rect", name="steel-chest", x=51,   y=-50,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=51,   y=-50,  height=1, width=1, contents = {
             {name = "stone", count=100 },
             {name = "wood", count=100 },
          }  },
@@ -551,7 +551,7 @@ scenario.config.industrialPlusKrastorioResources = {
         { shape="rect", name="steel-chest", x=45,   y=-50, height=2, width=2, contents = { {name = "iron-plate", count=4800 } },  },
         { shape="rect", name="steel-chest", x=48,   y=-50, height=2, width=2, contents = { {name = "copper-plate", count=4800 } },  },
         { shape="rect", name="steel-chest", x=51,   y=-50, height=2, width=2, contents = { {name = "tin-plate", count=4800 } },  },
-        { shape="rect", name="steel-chest", x=54,   y=-50,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=54,   y=-50,  height=1, width=1, contents = {
             {name = "coal", count=2000 },
             {name = "stone", count=1000 },
             {name = "wood", count=1000 },
@@ -559,7 +559,7 @@ scenario.config.industrialPlusKrastorioResources = {
 --            {name = "uranium-235", count=100 },
 --            {name = "uranium-238", count=500 },
          }  },
---        { shape="rect", name="steel-chest", x=40,   y=-50,  height=1, width=1, contents = { 
+--        { shape="rect", name="steel-chest", x=40,   y=-50,  height=1, width=1, contents = {
 --            -- we can simulate no-hand-crafting by making hand crafting really slow, and providing an asm2.
 --            {name = "offshore-pump", count = 1},
 --            {name = "boiler", count = 10},
@@ -572,9 +572,9 @@ scenario.config.industrialPlusKrastorioResources = {
 --            {name = "assembling-machine-3", count=1},
 --            {name = "electric-mining-drill", count=10},
 --        },  },
-    
+
         { shape="rect", type="coal",         x=42,  y=-47, height=14, width=24,  amount=40000,  },
-        
+
         { shape="rect", type="stone",        x=42,  y=-30, height=14, width=12,  amount=20000,  },
         { shape="rect", type="sand",         x=56,  y=-30,  height=14, width=12,  amount=20000,  },
 
@@ -586,7 +586,7 @@ scenario.config.industrialPlusKrastorioResources = {
 
         { shape="rect", type="menarite",     x=49,  y =30, height=1, width=1,  amount=400000,  },
         { shape="rect", type="imersite",     x=60,  y =30, height=1, width=1,  amount=400000,  },
-        
+
         { shape="rect", type="crude-oil", x=80, y=-6, height=1, amount=30000,  },
         { shape="rect", type="crude-oil", x=80, y= 0, height=1, amount=30000,  },
         { shape="rect", type="crude-oil", x=80, y= 6, height=1, amount=30000,  },
@@ -596,14 +596,14 @@ scenario.config.pyanodonResources = {
         { shape="rect", name="steel-chest", x=32,   y=-48, height=2, width=2, contents = { {name = "landfill", count=4800 } },  },
         { shape="rect", name="steel-chest", x=34,   y=-48, height=2, width=2, contents = { {name = "iron-plate", count=4800 } },  },
         { shape="rect", name="steel-chest", x=36,   y=-48, height=2, width=2, contents = { {name = "copper-plate", count=4800 } },  },
-        { shape="rect", name="steel-chest", x=38,   y=-48,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=38,   y=-48,  height=1, width=1, contents = {
             {name = "coal", count=1000 },
             {name = "stone", count=1000 },
             {name = "steel-plate", count=400 },
 --            {name = "uranium-235", count=100 },
 --            {name = "uranium-238", count=500 },
          }  },
-        { shape="rect", name="steel-chest", x=40,   y=-48,  height=1, width=1, contents = { 
+        { shape="rect", name="steel-chest", x=40,   y=-48,  height=1, width=1, contents = {
             -- we can simulate no-hand-crafting by making hand crafting really slow, and providing an asm2.
             {name = "offshore-pump", count = 1},
             {name = "boiler", count = 10},
@@ -616,10 +616,10 @@ scenario.config.pyanodonResources = {
             {name = "filter-inserter", count=4 },
         },  },
 
-        -- all the basic building supplies you want    
+        -- all the basic building supplies you want
         { shape="rect", name="infinity-chest", x=44,   y=-48,  height=1, width=1,
-            props = { minable=false, operable=false, destructible=false, force="neutral", 
-                infinity_container_filters = { 
+            props = { minable=false, operable=false, destructible=false, force="neutral",
+                infinity_container_filters = {
                     {index = 1, name = "fast-miniloader", count = 50},
                     {index = 2, name = "fast-filter-miniloader", count = 50},
                     {index = 3, name = "fast-transport-belt", count = 50},
@@ -644,7 +644,7 @@ scenario.config.pyanodonResources = {
         { shape="rect", type="stone",        x=32,  y=-24, height=14, width=36,  amount=10000,  },
         { shape="rect", type="copper-ore",   x=32,  y=-7,  height=21, width=36,  amount=10000,  },
         { shape="rect", type="iron-ore",     x=32,  y =18, height=21, width=36, amount=10000,  },
---        
+--
 --        { shape="rect", type="crude-oil", x=72, y=-6, height=1, amount=10000000,  },
 --        { shape="rect", type="crude-oil", x=72, y= 0, height=1, amount=10000000,  },
 --        { shape="rect", type="crude-oil", x=72, y= 6, height=1, amount=10000000,  },
@@ -695,16 +695,16 @@ ENABLE_SPAWN_FORCE_GRASS = true
 -- Safe Spawn Area Options
 ---------------------------------------
 
--- These settings are deprecated, 
+-- These settings are deprecated,
 --     replaced by scenario.config.safe_area
 --     but still appear in a few places.
 
--- Safe area around bunker entrance that has no aliens 
+-- Safe area around bunker entrance that has no aliens
 SAFE_AREA_BUNKER_ENTRANCE_TILE_DIST = CHUNK_SIZE * 2
 
 -- Create a circle of land area for the spawn
 -- deprecated
-ENFORCE_LAND_AREA_TILE_DIST = 84 
+ENFORCE_LAND_AREA_TILE_DIST = 84
 
 ---------------------------------------
 -- Other Forces/Teams Options
@@ -727,7 +727,7 @@ MAX_ONLINE_PLAYERS_AT_SHARED_SPAWN = 3
 
 ---------------------------------------
 -- Ghost Time to live
--- 
+--
 -- Set this to zero for infinite ghosts
 ---------------------------------------
 GHOST_TIME_TO_LIVE = 0
@@ -821,16 +821,16 @@ scenario.config.fermatSpiralSpawnsTemplate = {
     firstSpawnPoint = 1,
     numSpawnPoints = 20,
     extraSpawn = 55,    -- really far away, but not as far as you might think
-    
+
     spacing = 1280,
-    
+
     -- describe the spawn crop circle
     land = 80,
     moat = 10,   -- additional to land
     trees = 3,  -- included in the land
     size = 90,  -- should be land + moat
     craterSize = 320,  -- size of impact crater (greater than size)
-    
+
     resources = scenario.config.spawnResources,
 
     -- freeze time of day
@@ -840,12 +840,12 @@ scenario.config.fermatSpiralSpawnsTemplate = {
     researched = {
     -- 'coal-liquefaction',
     },
-    
+
     startingEvolution=0.0,
 
     recipesEnabled = scenario.config.recipesEnabled,
     recipesDisabled = scenario.config.recipesDisabled,
-    safe_area = scenario.config.safe_area, 
+    safe_area = scenario.config.safe_area,
 }
 
 scenario.config.bunkerSpawns = {
@@ -854,9 +854,9 @@ scenario.config.bunkerSpawns = {
     firstSpawnPoint = 16,
     numSpawnPoints = 27,
     extraSpawn = 28,    -- really far away, but not as far as you might think
-    
+
     spacing = 500,
-    
+
     -- for the bunker zone
     bunkerSpacing = 576,
     bunkerZoneStart = 12*1024,
@@ -865,16 +865,16 @@ scenario.config.bunkerSpawns = {
     bunkerRadius = 110,
     -- location within the bunker of the teleport that takes you to wilderness
     teleport = { x=24, y=-47 },
-        
+
     -- The above ground entrance to the bunker. land + water
     bunkerEntranceLandRadius = 8,
     bunkerEntranceRadius = 32,
-    
+
     land = 80,
     trees = 3,  -- included in the land
     moat = 10,   -- additional to land
     size = 90,  -- should be land + moat
-    
+
     resources = scenario.config.spawnResources,
 
     -- freeze time of day
@@ -884,12 +884,12 @@ scenario.config.bunkerSpawns = {
     researched = {
     -- 'coal-liquefaction',
     },
-    
+
     startingEvolution=0.7,
 
     recipesEnabled = scenario.config.recipesEnabled,
     recipesDisabled = scenario.config.recipesDisabled,
-    safe_area = scenario.config.safe_area, 
+    safe_area = scenario.config.safe_area,
 }
 
 scenario.config.riverworld = {
@@ -908,8 +908,8 @@ scenario.config.riverworld = {
     barrier = 256,  -- width of impenetrable barrier
     rail = 3*640,   -- generate a north-south railway starting here
     rail2 = -3*640-32, -- generate a north-south railway starting here
-    freespace = 3*640 + 96, -- no voids after this 
-    
+    freespace = 3*640 + 96, -- no voids after this
+
     land = 77,
     trees = 3,  -- included in the land
     moat = 8,   -- additional to land
@@ -927,7 +927,7 @@ scenario.config.riverworld = {
     -- 0 is day. 0.5 is night. 0.35 is twilight.
     recipesEnabled = scenario.config.recipesEnabled,
     recipesDisabled = scenario.config.recipesDisabled,
-    safe_area = scenario.config.safe_area, 
+    safe_area = scenario.config.safe_area,
 }
 
 
@@ -939,16 +939,16 @@ scenario.config.fermatSpiralSpawns = {
     firstSpawnPoint = 1,
     numSpawnPoints = 20,
     extraSpawn = 55,    -- really far away, but not as far as you might think
-    
+
     spacing = 1280,
-    
+
     -- describe the spawn crop circle
     land = 60,
     moat = 10,   -- additional to land
     trees = 3,  -- included in the land
     size = 70,  -- should be land + moat
     craterSize = 0,  -- size of impact crater (greater than size)
-    
+
     resources = scenario.config.spawnResources,
 
     -- freeze time of day
@@ -958,12 +958,12 @@ scenario.config.fermatSpiralSpawns = {
     researched = {
     -- 'coal-liquefaction',
     },
-    
+
     startingEvolution=0.0,
 
     recipesEnabled = scenario.config.recipesEnabled,
     recipesDisabled = scenario.config.recipesDisabled,
-    safe_area = scenario.config.safe_area, 
+    safe_area = scenario.config.safe_area,
 }
 
 

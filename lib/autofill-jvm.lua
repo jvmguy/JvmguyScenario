@@ -126,14 +126,16 @@ end
 -- Autofill softmod
 local function Autofill(event)
     local player = game.players[event.player_index]
-    local eventEntity = event.created_entity
+    local eventEntity = event.created_entity or event.entity
 
-    if (eventEntity.name == "gun-turret") then
-        AutofillTurret(player, eventEntity)
-    end
+    if eventEntity and eventEntity.valid then
+        if (eventEntity.name == "gun-turret") then
+            AutofillTurret(player, eventEntity)
+        end
 
-    if ((eventEntity.name == "car") or (eventEntity.name == "tank") or (eventEntity.name == "locomotive")) then
-        AutoFillVehicle(player, eventEntity)
+        if ((eventEntity.name == "car") or (eventEntity.name == "tank") or (eventEntity.name == "locomotive")) then
+            AutoFillVehicle(player, eventEntity)
+        end
     end
 end
 

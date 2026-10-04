@@ -1,6 +1,6 @@
 -- oarc_utils.lua
 -- Nov 2016
--- 
+--
 -- My general purpose utility functions for factorio
 -- Also contains some constants and gui styles
 
@@ -90,7 +90,7 @@ end
 
 -- Prints flying text.
 -- Color is optional
-function FlyingText(msg, pos, color) 
+function FlyingText(msg, pos, color)
     local surface = game.surfaces[GAME_SURFACE_NAME]
     if color == nil then
         surface.create_entity({ name = "flying-text", position = pos, text = msg })
@@ -231,7 +231,7 @@ end
 function ApplyStyle (guiIn, styleIn)
     for k,v in pairs(styleIn) do
         guiIn.style[k]=v
-    end 
+    end
 end
 
 -- Get a random 1 or -1
@@ -245,7 +245,7 @@ end
 
 -- Create a random direction vector to look in
 function GetRandomVector()
-    local randVec = {x=0,y=0}   
+    local randVec = {x=0,y=0}
     while ((randVec.x == 0) and (randVec.y == 0)) do
         randVec.x = math.random(-3,3)
         randVec.y = math.random(-3,3)
@@ -277,19 +277,19 @@ function FindMapEdge(directionVec)
 
     -- Keep checking chunks in the direction of the vector
     while(true) do
-            
+
         -- Set some absolute limits.
         if ((math.abs(chunkPos.x) > 1000) or (math.abs(chunkPos.y) > 1000)) then
             break
-        
+
         -- If chunk is already generated, keep looking
         elseif (game.surfaces[GAME_SURFACE_NAME].is_chunk_generated(chunkPos)) then
             chunkPos.x = chunkPos.x + directionVec.x
             chunkPos.y = chunkPos.y + directionVec.y
-        
+
         -- Found a possible ungenerated area
         else
-            
+
             chunkPos.x = chunkPos.x + directionVec.x
             chunkPos.y = chunkPos.y + directionVec.y
 
@@ -329,17 +329,17 @@ function FindUngeneratedCoordinates(minDistChunks, maxDistChunks)
         if (tryCounter > maxTries) then
             DebugPrint("FindUngeneratedCoordinates - Max Tries Hit!")
             break
- 
+
         -- Check that the distance is within the min,max specified
         elseif ((distSqrd < minDistSqr) or (distSqrd > maxDistSqr)) then
             -- Keep searching!
-        
+
         -- Check there are no generated chunks in a 10x10 area.
         elseif IsChunkAreaUngenerated(chunkPos, 5) then
             position.x = (chunkPos.x*CHUNK_SIZE) + (CHUNK_SIZE/2)
             position.y = (chunkPos.y*CHUNK_SIZE) + (CHUNK_SIZE/2)
             break -- SUCCESS
-        end       
+        end
     end
 
     DebugPrint("spawn: x=" .. position.x .. ", y=" .. position.y)
@@ -401,7 +401,7 @@ function DropGravestoneChests(player)
         if (not inv.is_empty()) then
             for j = 1, #inv do
                 if inv[j].valid_for_read then
-                    
+
                     -- Create a chest when counter is reset
                     if (count == 0) then
                         grave = DropEmptySteelChest(player)
@@ -451,7 +451,7 @@ function CreateCropCircle(surface, centerPos, chunkArea, tileRadius)
             end
 
             -- Create a circle of trees around the spawn point.
-            if ((distVar < tileRadSqr-200) and 
+            if ((distVar < tileRadSqr-200) and
                 (distVar > tileRadSqr-260)) then
                 surface.create_entity({name="tree-01", amount=1, position={i, j}})
             end

@@ -342,19 +342,21 @@ function M.onChunkGenerated(event)
 end
 
 function M.onBuiltEntity(event)
-    if event.created_entity.surface.name ~= GAME_SURFACE_NAME then
+    local entity = event.created_entity or event.entity
+    if not entity or not entity.valid or entity.surface.name ~= GAME_SURFACE_NAME then
         return
     end 
-    local pos = event.created_entity.position; 
+    local pos = entity.position; 
     local chunkPos = tileToChunk(pos);
     markChunk(chunkPos, defaultExpiry()); 
 end
 
 function M.onRobotBuiltEntity(event)
-    if event.created_entity.surface.name ~= GAME_SURFACE_NAME then
+    local entity = event.created_entity or event.entity
+    if not entity or not entity.valid or entity.surface.name ~= GAME_SURFACE_NAME then
         return
     end 
-    local pos = event.created_entity.position 
+    local pos = entity.position 
     local chunkPos = tileToChunk(pos);
     markChunk(chunkPos, defaultExpiry()); 
 end

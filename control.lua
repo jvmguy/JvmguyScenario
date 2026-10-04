@@ -3,18 +3,18 @@
 
 -- Oarc's Separated Spawn Scenario
 -- modified by jvmguy. where "I" is used below, that's Oarc, not jvmguy.
--- 
+--
 -- I wanted to create a scenario that allows you to spawn in separate locations
 -- From there, I ended up adding a bunch of other minor/major features
--- 
+--
 -- Credit:
---  Tags - Taken from WOGs scenario 
+--  Tags - Taken from WOGs scenario
 --  Event - Taken from WOGs scenario (looks like original source was 3Ra)
 --  Rocket Silo - Taken from Frontier as an idea
 --
 -- Feel free to re-use anything you want. It would be nice to give me credit
 -- if you can.
--- 
+--
 -- Follow server info on @_Oarc_
 
 
@@ -36,7 +36,7 @@ require("lib/oarc_utils")
 require("lib/jvmguy_utils")
 
 -- Include Mods
--- require("lib/longreach")    
+-- require("lib/longreach")
 --require("lib/autofill-jvm")   -- enable if you want my softmod version of this
 require("lib/adminlog")
 require("lib/decimatecommand")
@@ -93,7 +93,7 @@ jvm = {}
 --------------------------------------------------------------------------------
 function RocketLaunchEvent(event)
     local force = event.rocket.force
-    
+
     if event.rocket.get_item_count("satellite") == 0 then
         for index, player in pairs(force.players) do
             player.print("You launched the rocket, but you didn't put a satellite inside.")
@@ -106,12 +106,12 @@ function RocketLaunchEvent(event)
     end
 
     if global.satellite_sent[force.name] then
-        global.satellite_sent[force.name] = global.satellite_sent[force.name] + 1   
+        global.satellite_sent[force.name] = global.satellite_sent[force.name] + 1
     else
         game.set_game_state{game_finished=true, player_won=true, can_continue=true}
         global.satellite_sent[force.name] = 1
     end
-    
+
     for index, player in pairs(force.players) do
         if player.gui.left.rocket_score then
             player.gui.left.rocket_score.rocket_count.caption = tostring(global.satellite_sent[force.name])
@@ -124,7 +124,7 @@ function RocketLaunchEvent(event)
 end
 
 ----------------------------------------
--- On Init - only runs once the first 
+-- On Init - only runs once the first
 --   time the game starts
 ----------------------------------------
 function jvm.on_init(event)
@@ -135,17 +135,17 @@ function jvm.on_init(event)
     else
         CreateGameSurface(VANILLA_MODE)
     end
-    
+
     if spawnGenerator.ConfigureGameSurface then
         spawnGenerator.ConfigureGameSurface()
     end
-    
+
     ConfigureAlienStartingParams()
 
     if ENABLE_SEPARATE_SPAWNS then
         InitSpawnGlobalsAndForces()
     end
-    
+
     -- unfortunately, the order of execution matters
     -- silo_on_init must not run until after forces have been setup
     silo_on_init(event);
@@ -153,14 +153,14 @@ function jvm.on_init(event)
     EnableStartingResearch(game.forces[MAIN_FORCE]);
 
     EnableStartingRecipes(game.forces[MAIN_FORCE]);
-    
+
     if ENABLE_ALL_RESEARCH_DONE then
         game.forces[MAIN_FORCE].research_all_technologies()
     end
 end
 
 Event.register(-1, jvm.on_init)
-    
+
 
 
 ----------------------------------------
@@ -170,7 +170,7 @@ function jvm.on_chunk_generated(event)
 
     global.customChunk = false;
     local shouldGenerateResources = true
-    
+
     if scenario.config.wipespawn.enabled then
         wipespawn.onChunkGenerated(event)
     end
@@ -181,7 +181,7 @@ function jvm.on_chunk_generated(event)
 
     if scenario.config.toxicJungle.enabled then
         toxicJungle.ChunkGenerated(event);
-    end    
+    end
 
     if not global.customChunk then
         if terrainGenerator ~= nil then
@@ -249,7 +249,7 @@ Event.register(defines.events.on_player_died, jvm.on_player_died)
 function jvm.on_player_respawned(event)
     if not ENABLE_SEPARATE_SPAWNS then
         PlayerRespawnItems(event)
-    else 
+    else
         SeparateSpawnsPlayerRespawned(event)
     end
     GivePlayerBonuses(game.players[event.player_index])
@@ -268,14 +268,15 @@ Event.register(defines.events.on_player_left_game, jvm.on_player_left_game)
 
 
 function jvm.on_built_entity(event)
-    if event.created_entity.valid then
-        local type = event.created_entity.type    
+    local entity = event.created_entity or event.entity
+    if entity and entity.valid then
+        local type = entity.type
         if type == "entity-ghost" or type == "tile-ghost" or type == "item-request-proxy" then
             if GHOST_TIME_TO_LIVE ~= 0 then
-                event.created_entity.time_to_live = GHOST_TIME_TO_LIVE
+                entity.time_to_live = GHOST_TIME_TO_LIVE
             end
         end
-    end        
+    end
 end
 
 Event.register(defines.events.on_built_entity, jvm.on_built_entity)
@@ -339,15 +340,15 @@ if false then
     setmetatable(_G, {
          __newindex = function(_, n, v)
              logInfo("", "Attempt to write to undeclared var " .. n)
-             logInfo("", debug.traceback());             
+             logInfo("", debug.traceback());
              global[n] = v;
          end,
          __index = function(_, n)
              game.print("Attempt to read undeclared var " .. n)
              logInfo("", "Attempt to read undeclared var " .. n)
-             logInfo("", debug.traceback());             
+             logInfo("", debug.traceback());
             return global[n];
          end
      })
-end     
+end
 

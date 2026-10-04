@@ -34,7 +34,7 @@ end
 
 function DoGenerateSpawnChunk( surface, chunkArea, spawnPos)
     local config = spawnGenerator.GetConfig()
-    
+
     local chunkAreaCenter = {x=chunkArea.left_top.x+(CHUNK_SIZE/2),
         y=chunkArea.left_top.y+(CHUNK_SIZE/2)}
 

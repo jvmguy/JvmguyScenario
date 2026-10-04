@@ -224,11 +224,12 @@ end
 function BuildSiloAttempt(event)
 
     -- Validation
-    if (event.created_entity == nil) then return end
-
-    local e_name = event.created_entity.name
-    if (event.created_entity.name == "entity-ghost") then
-        e_name =event.created_entity.ghost_name
+    local entity = event.created_entity or event.entity
+    if (entity == nil) then return end
+    local surface = event.surface
+    local e_name = entity.name
+    if (entity.name == "entity-ghost") then
+        e_name = entity.ghost_name
     end
 
     -- additional check for Rocket Silo Construction mod
@@ -237,12 +238,12 @@ function BuildSiloAttempt(event)
     end
     
     -- Check if it's in the right area.
-    local epos = event.created_entity.position
+    local epos = entity.position
 
 --    from Oarc's code to support multiple silos
 --    for k,v in pairs(global.siloPosition) do
 --        if (getDistance(epos, v) < 5) then
---            if (event.created_entity.name ~= "entity-ghost") then
+--            if (entity.name ~= "entity-ghost") then
 --                SendBroadcastMsg("Rocket silo has been built!")
 --            end
 --            return -- THIS MEANS WE SUCCESFULLY BUILT THE SILO (ghost or actual building.)
@@ -250,19 +251,19 @@ function BuildSiloAttempt(event)
 --    end
 
     if DistanceFromPoint( epos, global.siloPosition) < scenario.config.silo.buildRadius then
-        if (event.created_entity.name ~= "entity-ghost") then
+        if (entity.name ~= "entity-ghost") then
             SendBroadcastMsg("Rocket silo has been built!")
         end
         return -- THIS MEANS WE SUCCESFULLY BUILT THE SILO (ghost or actual building.)
     end
 
     -- If we get here, means it wasn't in a valid position. Need to remove it.
-    if (event.created_entity.last_user ~= nil) then
-        FlyingText("Can't build silo here! Check the map!", epos, my_color_red, event.created_entity.surface)
-        if (event.created_entity.name == "entity-ghost") then
-            event.created_entity.destroy()
+    if (entity.last_user ~= nil) then
+        FlyingText("Can't build silo here! Check the map!", epos, my_color_red, entity.surface)
+        if (entity.name == "entity-ghost") then
+            entity.destroy()
         else
-            event.created_entity.last_user.mine_entity(event.created_entity, true)
+            entity.last_user.mine_entity(entity, true)
         end
     else
         log("ERROR! Rocket-silo had no valid last user?!?!")

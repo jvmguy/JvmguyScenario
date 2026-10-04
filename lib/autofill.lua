@@ -8,9 +8,9 @@ end
 
 function Autofill(event)
     local player = game.players[event.player_index]
-    local eventEntity = event.created_entity
-    if not (event.created_entity and event.created_entity.valid) then
-        return --Something happened to it!
+    local eventEntity = event.created_entity or event.entity
+    if not (eventEntity and eventEntity.valid) then
+        return
     end
 
     if (eventEntity.name == "gun-turret") then
