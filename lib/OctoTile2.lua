@@ -105,7 +105,7 @@ M.spawnDesign = {
     "WXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", --47
 }
 
-function terrainFunc( design, x, y )
+local function terrainFunc( design, x, y )
     -- lua arrays start with 1
     -- the picture is symmetric across both x and y
     if (x>47) then

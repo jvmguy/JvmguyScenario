@@ -33,16 +33,30 @@ local MAXY=4096
 local MAXY2 = 2*MAXY
 
 
-storage.regrow = {
-    -- map of all chunks
-    map = {},
-    
-    -- list of chunks in LRU order 
-    lru = jvmHeap.new(nil);
-    
-    playerRefreshIndex = 1,
-    forceRemovalTime = -1,
-}
+-- persistent state. functions are not allowed in storage, so the LRU heap
+-- is kept in memory only and rebuilt from the map after load.
+if storage.regrow == nil then
+    storage.regrow = {
+        -- map of all chunks
+        map = {},
+
+        playerRefreshIndex = 1,
+        forceRemovalTime = -1,
+    }
+end
+
+local lruHeap = nil
+local function getLRU()
+    if lruHeap == nil then
+        lruHeap = jvmHeap.new(nil)
+        for _, mapEntry in pairs(storage.regrow.map) do
+            if mapEntry.inLRU then
+                jvmHeap.insert(lruHeap, mapEntry)
+            end
+        end
+    end
+    return lruHeap
+end
 
 -- chunk status
 local CS_NORMAL=0   
@@ -62,14 +76,14 @@ local function addToLRU(mapEntry, expiry)
     if mapEntry.status == CS_FORCE then
         mapEntry.lruTime = 0;
     end
-    local lru = storage.regrow.lru;
+    local lru = getLRU()
     mapEntry.inLRU = true
     mapEntry.lruTime = math.max(mapEntry.lruTime, expiry);
     jvmHeap.insert( lru, mapEntry )
 end
 
 local function removeFromLRU(mapEntry)
-    local lru = storage.regrow.lru;
+    local lru = getLRU()
     jvmHeap.remove( lru, mapEntry )
     mapEntry.inLRU = false
 end
@@ -204,7 +218,7 @@ local function removeGarbageChunks()
     local count  = 0
     local removed = 0
     local map = storage.regrow.map
-    local lru = storage.regrow.lru
+    local lru = getLRU()
     local expiry = defaultExpiry();
     while true do
         local mapEntry = jvmHeap.head(lru);
@@ -385,7 +399,7 @@ function M.regrowStatus(x,y)
         local inLRU = "n"
         if mapEntry.inLRU then inLRU = "y" end
         local timeToLive = mapEntry.lruTime - game.tick
-        local lru = storage.regrow.lru
+        local lru = getLRU()
         game.print("chunk " .. mapEntry.x .. "," .. mapEntry.y
          .. " status: " .. mapEntry.status
          .. " inLRU: " .. inLRU

@@ -59,7 +59,7 @@ function M.InitSpawnPoint(n)
    spawn.seq = n
    local teleport = FermatSpiralPoint(n)
    spawn.teleport = CenterInChunk(teleport)
-   table.insert(storage.allSpawns, spawn)
+   storage.allSpawns[n] = spawn
 end
 
 function M.ConfigureGameSurface()
@@ -176,7 +176,9 @@ function M.ChunkGenerated(event)
         local midPoint = {x = (chunkArea.left_top.x + chunkArea.right_bottom.x)/2,
                             y = (chunkArea.left_top.y + chunkArea.right_bottom.y)/2 } 
         local spawnPos = NearestSpawn( storage.allSpawns, midPoint)
-        DoGenerateSpawnChunk(surface, chunkArea, spawnPos)
+        if spawnPos ~= nil then
+            DoGenerateSpawnChunk(surface, chunkArea, spawnPos)
+        end
     end
     if surface.name == GAME_SURFACE_NAME then
         -- generate the bunker area
@@ -199,11 +201,13 @@ function M.ChunkGenerated(event)
         end
         
         local spawnPos = NearestTeleport( storage.allSpawns, midPoint)
-        local entranceRect = MakeRect( spawnPos.teleport.x-64, 128, spawnPos.teleport.y-64, 128 )
-        
-        if ChunkIntersects(chunkArea, entranceRect) then
-            GenerateEntrance( surface, chunkArea, spawnPos)
-            GenerateEntranceTeleport( surface, chunkArea, spawnPos)
+        if spawnPos ~= nil and spawnPos.teleport ~= nil then
+            local entranceRect = MakeRect( spawnPos.teleport.x-64, 128, spawnPos.teleport.y-64, 128 )
+
+            if ChunkIntersects(chunkArea, entranceRect) then
+                GenerateEntrance( surface, chunkArea, spawnPos)
+                GenerateEntranceTeleport( surface, chunkArea, spawnPos)
+            end
         end
     end
 end

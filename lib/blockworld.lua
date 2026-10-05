@@ -44,7 +44,7 @@ Event.register(defines.events.on_chunk_generated, function(event)
           if not TileIsInBlock(x, y) then
             table.insert(tiles, {name="water", position = {x,y}})
           elseif event.surface.get_tile(x,y).name:find("water") then
-            table.insert(tiles, {name="grass", position = {x,y}})
+            table.insert(tiles, {name="grass-1", position = {x,y}})
           end
         end
       end

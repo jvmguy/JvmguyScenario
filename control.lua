@@ -136,7 +136,7 @@ function jvm.on_init(event)
     if spawnGenerator.CreateGameSurfaces then
         spawnGenerator.CreateGameSurfaces()
     else
-        CreateGameSurface(VANILLA_MODE)
+        CreateGameSurface()
     end
 
     if spawnGenerator.ConfigureGameSurface then

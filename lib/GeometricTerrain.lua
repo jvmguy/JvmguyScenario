@@ -3,7 +3,7 @@
 
 local M = {};
 
-function terrainFunc( cx, cy, ix, iy)
+local function terrainFunc( cx, cy, ix, iy)
     local distVar1 = math.floor(math.max(math.abs(cx - ix), math.abs(cy - iy)))
     local distVar2 = math.floor(math.abs(cx - ix) + math.abs(cy - iy))
     local distVar = math.max(distVar1, distVar2 * 0.707);
@@ -14,7 +14,7 @@ function M.ChunkGenerated(event)
     local surface = event.surface
 
     if surface.name == GAME_SURFACE_NAME then
-        tiles = {}
+        local tiles = {}
         local chunkArea = event.area
         local midPoint = {x = (chunkArea.left_top.x + chunkArea.right_bottom.x)/2,
                             y = (chunkArea.left_top.y + chunkArea.right_bottom.y)/2 } 

@@ -44,16 +44,6 @@ local function ChunkContains( chunk, pt )
             pt.y >= chunk.left_top.y and pt.y < chunk.right_bottom.y;
 end
 
-function M.InitSpawnPoint(n)
-   local a = FermatSpiralPoint(n)
-   local spawn = CenterInChunk(a);
-   spawn.createdFor = nil;
-   spawn.used = false;
-   spawn.seq = n
-   table.insert(storage.allSpawns, spawn)
-end
-
-
 local function toZCoord( area, position )
     local x = position.x
     local y = position.y
@@ -244,7 +234,7 @@ function M.ChunkGenerated(event)
             
 --            Scheduler.schedule(game.tick+40, M.DoGenerateSpawnChunk, { surface= surface, area = chunkArea, spawnPos=spawnPos } )
         end
-        if config.seablock then
+        if config.seablock and spawnPos ~= nil then
             Scheduler.schedule(game.tick+42, ReplaceLandWithWater, { surface= surface, area = chunkArea, spawnPos=spawnPos } )
         end
     end

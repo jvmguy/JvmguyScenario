@@ -450,7 +450,7 @@ function M.ChunkGenerated(event)
         end
         
         if terrainGenerator ~= nil and not storage.customChunk then
-            if (M.IsSpawnChunk(chunkArea)) then
+            if terrainGenerator.FillTiles ~= nil and (M.IsSpawnChunk(chunkArea)) then
                 terrainGenerator.FillTiles( terrainGenerator.spawnDesign, surface, chunkArea )
             end
         end        
