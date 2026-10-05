@@ -162,7 +162,7 @@ function CreateTeleporter(surface, teleporterPosition, usage)
     car.destructible=false;
     car.minable=false;
     for _,item in pairs(scenario.config.teleporter.startItems) do
-        if game.item_prototypes[item.name] ~= nil then
+        if prototypes.item[item.name] ~= nil then
             car.insert(item);
         else
             logInfo("CreateTeleporter: skipping missing item " .. item.name)

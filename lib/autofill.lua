@@ -54,8 +54,8 @@ function TransferItemMultipleTypes(srcInv, destEntity, itemNameArray, itemCount)
     local ret = 0
     for _,itemName in pairs(itemNameArray) do
         --If itemtype is fuel then ignore count and insert one stack.  Dirty hack so we don't try to insert 50 rocketfuel.
-        if game.item_prototypes[itemName].fuel_category == "chemical" then
-            itemCount = game.item_prototypes[itemName].stack_size
+        if prototypes.item[itemName].fuel_category == "chemical" then
+            itemCount = prototypes.item[itemName].stack_size
         end
         ret = TransferItems(srcInv, destEntity, {name=itemName, count=itemCount})
         if (ret > 0) then

@@ -123,7 +123,7 @@ end
 
 -- waterways for cargo ships
 local function GenerateWaterRails(surface, chunkArea, railX, rails)
-    if game.entity_prototypes["straight-water-way"] == nil then
+    if prototypes.entity["straight-water-way"] == nil then
         logInfo("GenerateWaterRails: waterways require Space Age, skipping")
         return
     end

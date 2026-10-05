@@ -143,7 +143,7 @@ end
 -- Additional starter only items
 function GivePlayerStarterItems(player)
     for _,item in pairs(scenario.config.startKit) do
-        if game.item_prototypes[item.name] == nil then
+        if prototypes.item[item.name] == nil then
             logInfo("GivePlayerStarterItems: skipping missing item " .. item.name)
             goto continue
         end
@@ -153,7 +153,7 @@ function GivePlayerStarterItems(player)
             local p_armor = armor_stack.valid_for_read and armor_stack.grid or nil
             if p_armor ~= nil then
                 for _,equip in pairs(item.equipment) do
-                    if game.item_prototypes[equip.name] == nil then
+                    if prototypes.item[equip.name] == nil then
                         logInfo("GivePlayerStarterItems: skipping missing equipment " .. equip.name)
                         goto continue_equip
                     end
