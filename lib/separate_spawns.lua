@@ -273,18 +273,41 @@ function CheckIfInChunk(x, y, chunkArea)
 end
 
 local function CreateItems( surface, tiles, itemName, contents, props )
+    if game.entity_prototypes[itemName] == nil then
+        logInfo("CreateItems: skipping missing entity prototype " .. itemName)
+        return
+    end
     for _, tile in pairs(tiles) do
         local chest = surface.create_entity({name=itemName, position=tile, force=MAIN_FORCE})
+        if chest == nil then
+            goto continue
+        end
         if contents~=nil then
             for _,item in pairs(contents) do
-                chest.insert(item)
+                if game.item_prototypes[item.name] ~= nil then
+                    chest.insert(item)
+                else
+                    logInfo("CreateItems: skipping missing item " .. item.name)
+                end
             end
         end
         if props~=nil then
             for name,prop in pairs(props) do
+                if name == "infinity_container_filters" then
+                    local filtered = {}
+                    for _,filter in pairs(prop) do
+                        if game.item_prototypes[filter.name] ~= nil then
+                            table.insert(filtered, filter)
+                        else
+                            logInfo("CreateItems: skipping missing filter item " .. filter.name)
+                        end
+                    end
+                    prop = filtered
+                end
                 chest[name] = prop
             end
         end
+        ::continue::
     end
 end
 
@@ -297,7 +320,12 @@ local function CreateResources( surface, tiles, startAmount, resourceName, mixed
             local r = math.random(#mixedResources);
             realResourceName = mixedResources[r];
         end
+        if game.entity_prototypes[realResourceName] == nil then
+            logInfo("CreateResources: skipping missing entity prototype " .. realResourceName)
+            goto continue_res
+        end
         surface.create_entity({name=realResourceName, amount=startAmount, position=tile})
+        ::continue_res::
     end
 end
 

@@ -162,7 +162,11 @@ function CreateTeleporter(surface, teleporterPosition, usage)
     car.destructible=false;
     car.minable=false;
     for _,item in pairs(scenario.config.teleporter.startItems) do
-        car.insert(item);
+        if game.item_prototypes[item.name] ~= nil then
+            car.insert(item);
+        else
+            logInfo("CreateTeleporter: skipping missing item " .. item.name)
+        end
     end
     table.insert(storage.portal, { unit_number = car.unit_number, usage = usage });
     return car.unit_number
